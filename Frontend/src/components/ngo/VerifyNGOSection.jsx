@@ -1,35 +1,22 @@
-import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import BoltIcon from '@mui/icons-material/Bolt';
+import VerifiedUserOutlinedIcon from '@mui/icons-material/VerifiedUserOutlined';
+import BarChartOutlinedIcon from '@mui/icons-material/BarChartOutlined';
+import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined';
+import TrackChangesOutlinedIcon from '@mui/icons-material/TrackChangesOutlined';
+import HandshakeOutlinedIcon from '@mui/icons-material/HandshakeOutlined';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 
 const GREEN = '#3B6D11';
 const GREEN_LIGHT = '#EAF3DE';
-const GREEN_MID = '#639922';
 
 const benefits = [
-  {
-    icon: '⚡',
-    label: 'Real-time donation notifications',
-  },
-  {
-    icon: '🛡️',
-    label: 'Verified NGO badge on your profile',
-  },
-  {
-    icon: '📊',
-    label: 'Analytics & impact dashboard',
-  },
-  {
-    icon: '📦',
-    label: 'Direct access to food donations',
-  },
-  {
-    icon: '🎯',
-    label: 'Priority support & onboarding',
-  },
-  {
-    icon: '🤝',
-    label: 'Network with other NGO partners',
-  },
+  { icon: <BoltIcon sx={{ fontSize: 17, color: GREEN }} />, label: 'Real-time donation notifications' },
+  { icon: <VerifiedUserOutlinedIcon sx={{ fontSize: 17, color: GREEN }} />, label: 'Verified NGO badge on your profile' },
+  { icon: <BarChartOutlinedIcon sx={{ fontSize: 17, color: GREEN }} />, label: 'Analytics & impact dashboard' },
+  { icon: <Inventory2OutlinedIcon sx={{ fontSize: 17, color: GREEN }} />, label: 'Direct access to food donations' },
+  { icon: <TrackChangesOutlinedIcon sx={{ fontSize: 17, color: GREEN }} />, label: 'Priority support & onboarding' },
+  { icon: <HandshakeOutlinedIcon sx={{ fontSize: 17, color: GREEN }} />, label: 'Network with other NGO partners' },
 ];
 
 const steps = [
@@ -38,366 +25,147 @@ const steps = [
   { number: '03', title: 'Connect', desc: 'Start receiving donations and making impact.' },
 ];
 
-const styles = {
-  root: {
-    fontFamily: "'DM Sans', sans-serif",
-    backgroundColor: '#f8f9fa',
-    padding: '5rem 1.5rem 6rem',
-    position: 'relative',
-    overflow: 'hidden',
-  },
-  decorBlobTop: {
-    position: 'absolute',
-    top: -100,
-    left: -100,
-    width: 320,
-    height: 320,
-    borderRadius: '50%',
-    background: GREEN_LIGHT,
-    opacity: 0.6,
-    pointerEvents: 'none',
-  },
-  decorBlobBottom: {
-    position: 'absolute',
-    bottom: -80,
-    right: -60,
-    width: 260,
-    height: 260,
-    borderRadius: '50%',
-    background: GREEN_LIGHT,
-    opacity: 0.4,
-    pointerEvents: 'none',
-  },
-  inner: {
-    maxWidth: 1100,
-    margin: '0 auto',
-    position: 'relative',
-    zIndex: 1,
-  },
-  headerWrap: {
-    textAlign: 'center',
-    marginBottom: '4rem',
-  },
-  eyebrow: {
-    display: 'inline-block',
-    fontSize: 11,
-    fontWeight: 500,
-    letterSpacing: '0.18em',
-    textTransform: 'uppercase',
-    color: GREEN,
-    background: GREEN_LIGHT,
-    padding: '5px 14px',
-    borderRadius: 20,
-    marginBottom: '1rem',
-  },
-  sectionTitle: {
-    fontFamily: "'Playfair Display', serif",
-    fontSize: 'clamp(2rem, 4vw, 3rem)',
-    fontWeight: 700,
-    color: '#1a1a1a',
-    lineHeight: 1.15,
-    margin: '0 0 1rem',
-  },
-  titleAccent: {
-    fontStyle: 'italic',
-    color: GREEN,
-  },
-  sectionSub: {
-    fontSize: 15,
-    fontWeight: 300,
-    color: '#666',
-    maxWidth: 480,
-    lineHeight: 1.7,
-    margin: '0 auto',
-  },
-
-  // Main grid
-  mainGrid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-    gap: '1.5rem',
-    marginBottom: '3rem',
-  },
-
-  // CTA card
-  ctaCard: {
-    background: GREEN,
-    borderRadius: 20,
-    padding: '2.5rem 2rem',
-    color: '#fff',
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'space-between',
-    minHeight: 340,
-    position: 'relative',
-    overflow: 'hidden',
-  },
-  ctaCardDecor: {
-    position: 'absolute',
-    top: -40,
-    right: -40,
-    width: 160,
-    height: 160,
-    borderRadius: '50%',
-    background: 'rgba(255,255,255,0.08)',
-    pointerEvents: 'none',
-  },
-  ctaCardDecor2: {
-    position: 'absolute',
-    bottom: -20,
-    left: -20,
-    width: 100,
-    height: 100,
-    borderRadius: '50%',
-    background: 'rgba(255,255,255,0.05)',
-    pointerEvents: 'none',
-  },
-  verifiedBadge: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: 6,
-    background: 'rgba(255,255,255,0.15)',
-    borderRadius: 20,
-    padding: '5px 12px',
-    fontSize: 12,
-    fontWeight: 500,
-    color: '#fff',
-    marginBottom: '1.25rem',
-    width: 'fit-content',
-  },
-  ctaTitle: {
-    fontFamily: "'Playfair Display', serif",
-    fontSize: 'clamp(1.5rem, 3vw, 2rem)',
-    fontWeight: 700,
-    lineHeight: 1.2,
-    margin: '0 0 0.75rem',
-    color: '#fff',
-  },
-  ctaDesc: {
-    fontSize: 14,
-    fontWeight: 300,
-    lineHeight: 1.65,
-    color: 'rgba(255,255,255,0.8)',
-    margin: '0 0 2rem',
-  },
-  ctaButton: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: 8,
-    background: '#fff',
-    color: GREEN,
-    border: 'none',
-    borderRadius: 10,
-    padding: '0.8rem 1.5rem',
-    fontSize: 14,
-    fontWeight: 500,
-    fontFamily: "'DM Sans', sans-serif",
-    cursor: 'pointer',
-    transition: 'transform 0.2s, box-shadow 0.2s',
-    width: 'fit-content',
-    textDecoration: 'none',
-  },
-
-  // Benefits card
-  benefitsCard: {
-    background: '#fff',
-    border: '0.5px solid #e4e4e4',
-    borderRadius: 20,
-    padding: '2.5rem 2rem',
-    minHeight: 340,
-  },
-  benefitsTitle: {
-    fontFamily: "'Playfair Display', serif",
-    fontSize: '1.25rem',
-    fontWeight: 700,
-    color: '#1a1a1a',
-    margin: '0 0 1.5rem',
-  },
-  benefitsList: {
-    listStyle: 'none',
-    margin: 0,
-    padding: 0,
-    display: 'flex',
-    flexDirection: 'column',
-    gap: 10,
-  },
-  benefitItem: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: 10,
-    fontSize: 14,
-    color: '#444',
-    fontWeight: 300,
-    lineHeight: 1.4,
-  },
-  benefitIcon: {
-    fontSize: 16,
-    flexShrink: 0,
-    width: 28,
-    height: 28,
-    background: GREEN_LIGHT,
-    borderRadius: 8,
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
-  // Steps
-  stepsWrap: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-    gap: '1rem',
-  },
-  stepCard: {
-    background: '#fff',
-    border: '0.5px solid #e4e4e4',
-    borderRadius: 16,
-    padding: '1.5rem',
-    transition: 'transform 0.25s ease, border-color 0.25s ease',
-  },
-  stepNumber: {
-    fontFamily: "'Playfair Display', serif",
-    fontSize: '2.5rem',
-    fontWeight: 700,
-    color: GREEN_LIGHT,
-    lineHeight: 1,
-    marginBottom: '0.5rem',
-  },
-  stepTitle: {
-    fontFamily: "'Playfair Display', serif",
-    fontSize: '1rem',
-    fontWeight: 700,
-    color: '#1a1a1a',
-    margin: '0 0 0.4rem',
-  },
-  stepDesc: {
-    fontSize: 13,
-    fontWeight: 300,
-    color: '#777',
-    lineHeight: 1.55,
-    margin: 0,
-  },
-  stepsLabel: {
-    fontFamily: "'Playfair Display', serif",
-    fontSize: '1.1rem',
-    fontWeight: 700,
-    color: '#1a1a1a',
-    margin: '0 0 1.25rem',
-  },
-};
-
-function StepCard({ step }) {
-  const [hovered, setHovered] = useState(false);
-  return (
-    <div
-      style={{
-        ...styles.stepCard,
-        transform: hovered ? 'translateY(-4px)' : 'translateY(0)',
-        borderColor: hovered ? '#bdd49a' : '#e4e4e4',
-      }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      <div style={styles.stepNumber}>{step.number}</div>
-      <h4 style={styles.stepTitle}>{step.title}</h4>
-      <p style={styles.stepDesc}>{step.desc}</p>
-    </div>
-  );
-}
-
 function VerifyNGOSection() {
   const navigate = useNavigate();
-  const [btnHovered, setBtnHovered] = useState(false);
 
   return (
-    <>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap"
-        rel="stylesheet"
-      />
-      <section style={styles.root} aria-labelledby="ngo-section-title">
-        <div style={styles.decorBlobTop} aria-hidden="true" />
-        <div style={styles.decorBlobBottom} aria-hidden="true" />
+    <section
+      aria-labelledby="ngo-section-title"
+      className="font-dm py-16 sm:py-20 lg:py-24 px-5 sm:px-8 border-t border-[#e0e0e0]/60"
+      style={{ backgroundColor: '#f8f9fa' }}
+    >
+      <div className="max-w-[1280px] mx-auto">
+        {/* Centered section header */}
+        <div className="text-center max-w-xl mx-auto mb-12">
+          <span
+            className="inline-block text-xs font-semibold px-3 py-1 rounded-md mb-4"
+            style={{ color: GREEN, background: GREEN_LIGHT }}
+          >
+            For NGOs &amp; Partners
+          </span>
+          <h2
+            id="ngo-section-title"
+            className="font-serif font-bold text-[clamp(2rem,4vw,3rem)] leading-[1.12] mb-4"
+            style={{ color: '#1a1a1a' }}
+          >
+            Join our verified{' '}
+            <span className="italic" style={{ color: GREEN }}>
+              partner network
+            </span>
+          </h2>
+          <p className="text-[15px] leading-[1.65] m-0" style={{ color: '#666' }}>
+            Get certified as a trusted NGO partner and unlock direct access to food donations,
+            real-time alerts, and a dashboard built for impact.
+          </p>
+        </div>
 
-        <div style={styles.inner}>
-          {/* Header */}
-          <div style={styles.headerWrap}>
-            <span style={styles.eyebrow}>For NGOs &amp; Partners</span>
-            <h2 id="ngo-section-title" style={styles.sectionTitle}>
-              Join our verified<br />
-              <span style={styles.titleAccent}>partner network</span>
-            </h2>
-            <p style={styles.sectionSub}>
-              Get certified as a trusted NGO partner and unlock direct access to food donations,
-              real-time alerts, and a dashboard built for impact.
-            </p>
-          </div>
-
-          {/* Main 2-col grid */}
-          <div style={styles.mainGrid}>
-            {/* CTA Card */}
-            <div style={styles.ctaCard}>
-              <div style={styles.ctaCardDecor} aria-hidden="true" />
-              <div style={styles.ctaCardDecor2} aria-hidden="true" />
-
-              <div>
-                <div style={styles.verifiedBadge}>
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-                  </svg>
-                  NGO Verified Badge
-                </div>
-                <h3 style={styles.ctaTitle}>
-                  Register your NGO.<br />Start receiving donations.
-                </h3>
-                <p style={styles.ctaDesc}>
-                  Complete a simple one-time verification process and connect your organisation
-                  to a steady stream of food donations from donors near you.
-                </p>
+        {/* Balanced 2-column showcase */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.12fr_0.88fr] gap-6 mb-10">
+          {/* Primary dark-green CTA card */}
+          <div
+            className="rounded-2xl p-8 sm:p-10 text-white flex flex-col justify-between gap-8"
+            style={{ background: GREEN }}
+          >
+            <div>
+              <div
+                className="inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-semibold mb-6"
+                style={{ background: 'rgba(255,255,255,0.16)' }}
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                </svg>
+                NGO Verified Badge
               </div>
+              <h3 className="font-serif font-bold text-[clamp(1.6rem,2.8vw,2.2rem)] leading-[1.18] mb-3 text-white">
+                Register your NGO.
+                <br />
+                Start receiving donations.
+              </h3>
+              <p className="text-[15px] leading-[1.65] max-w-md m-0" style={{ color: 'rgba(255,255,255,0.88)' }}>
+                Complete a simple one-time verification process and connect your organisation
+                to a steady stream of food donations from donors near you.
+              </p>
+            </div>
 
+            <div>
               <button
-                style={{
-                  ...styles.ctaButton,
-                  transform: btnHovered ? 'translateY(-2px)' : 'translateY(0)',
-                  boxShadow: btnHovered ? '0 6px 20px rgba(0,0,0,0.15)' : 'none',
-                }}
-                onMouseEnter={() => setBtnHovered(true)}
-                onMouseLeave={() => setBtnHovered(false)}
+                type="button"
                 onClick={() => navigate('/ngo-registration')}
                 aria-label="Get verified as an NGO partner"
+                className="inline-flex items-center gap-2 bg-white border-0 rounded-xl px-6 py-3.5 text-sm font-semibold transition-[box-shadow,transform] duration-150 hover:shadow-lg active:scale-[0.98]"
+                style={{ color: GREEN }}
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill={GREEN} aria-hidden="true">
                   <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
                 </svg>
-                Get Verified →
+                Get Verified
+                <ArrowForwardIcon aria-hidden="true" sx={{ fontSize: 16 }} />
               </button>
-            </div>
-
-            {/* Benefits card */}
-            <div style={styles.benefitsCard}>
-              <h3 style={styles.benefitsTitle}>What you unlock</h3>
-              <ul style={styles.benefitsList} role="list">
-                {benefits.map((b, i) => (
-                  <li key={i} style={styles.benefitItem}>
-                    <span style={styles.benefitIcon} aria-hidden="true">{b.icon}</span>
-                    {b.label}
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
 
-          {/* Steps */}
-          <p style={styles.stepsLabel}>How it works</p>
-          <div style={styles.stepsWrap}>
+          {/* Crisp row-divided benefits list */}
+          <div className="bg-white rounded-2xl border border-[#e4e4e4] p-7 sm:p-8 flex flex-col justify-between">
+            <h3 className="font-serif font-bold text-xl mb-4" style={{ color: '#1a1a1a' }}>
+              What you unlock
+            </h3>
+            <ul role="list" className="list-none m-0 p-0 divide-y divide-[#e4e4e4]/70">
+              {benefits.map((b) => (
+                <li
+                  key={b.label}
+                  className="flex items-center gap-3.5 py-3.5 first:pt-1 last:pb-1 text-[14.5px]"
+                  style={{ color: '#444' }}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
+                    style={{ background: GREEN_LIGHT }}
+                  >
+                    {b.icon}
+                  </span>
+                  <span>{b.label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Connected horizontal stepper timeline */}
+        <div className="bg-white rounded-2xl border border-[#e4e4e4] p-7 sm:p-9">
+          <p className="font-serif font-bold text-lg mb-7 m-0" style={{ color: '#1a1a1a' }}>
+            How it works
+          </p>
+
+          <div className="relative grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6">
+            {/* Horizontal connecting rule on desktop */}
+            <div
+              aria-hidden="true"
+              className="hidden md:block absolute top-5 left-12 right-12 h-px"
+              style={{ background: '#e4e4e4' }}
+            />
+
             {steps.map((step) => (
-              <StepCard key={step.number} step={step} />
+              <div key={step.number} className="relative flex md:flex-col items-start gap-4">
+                <div
+                  className="relative z-10 w-10 h-10 rounded-full flex items-center justify-center font-serif font-bold text-sm tabular-nums flex-shrink-0 border border-[#bdd49a]"
+                  style={{ background: GREEN_LIGHT, color: GREEN }}
+                >
+                  {step.number}
+                </div>
+                <div>
+                  <h4 className="font-serif font-bold text-lg mb-1 m-0" style={{ color: '#1a1a1a' }}>
+                    {step.title}
+                  </h4>
+                  <p className="text-sm leading-relaxed m-0 max-w-xs" style={{ color: '#666' }}>
+                    {step.desc}
+                  </p>
+                </div>
+              </div>
             ))}
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }
 

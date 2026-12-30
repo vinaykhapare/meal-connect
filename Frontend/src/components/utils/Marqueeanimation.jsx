@@ -1,10 +1,9 @@
-import { useRef } from 'react';
 import { motion } from 'framer-motion';
 
 /* ── Dot separator between phrases ── */
 const Dot = () => (
-  <span className="inline-flex items-center mx-6 text-blue-300 text-2xl select-none">
-    ✦
+  <span aria-hidden="true" className="inline-flex items-center mx-6 text-blue-300 text-lg select-none">
+    •
   </span>
 );
 
@@ -28,8 +27,7 @@ const MarqueeTrack = ({ items, duration, reverse = false }) => {
         {doubled.map((item, i) => (
           <span key={i} className="inline-flex items-center">
             <span
-              className="text-2xl md:text-3xl font-black tracking-tight select-none"
-              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+              className="text-xl md:text-2xl font-semibold tracking-tight select-none font-serif"
             >
               {item}
             </span>
@@ -60,25 +58,19 @@ const Marqueeanimation = () => {
   ];
 
   return (
-    <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap');
-      `}</style>
-
-      <div className="relative w-full bg-white border-t border-b border-blue-100 overflow-hidden py-5 flex flex-col gap-4">
+      <div className="relative w-full bg-white overflow-hidden py-5 px-4 sm:px-6 flex flex-col gap-3.5">
 
         {/* Soft left/right fade masks */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-24 z-10 bg-gradient-to-r from-white to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-24 z-10 bg-gradient-to-l from-white to-transparent" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10 bg-gradient-to-r from-white to-transparent" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-10 bg-gradient-to-l from-white to-transparent" />
 
         {/* Row 1 — left to right, blue text */}
         <div className="flex items-center">
           <div
-            className="flex-shrink-0 px-4 py-1 mr-4 rounded-full text-[10px] font-bold uppercase tracking-widest z-20"
+            className="flex-shrink-0 px-3.5 py-1 mr-4 rounded-md text-xs font-semibold z-20"
             style={{
               background: "linear-gradient(135deg, #3b82f6, #1d4ed8)",
               color: "white",
-              letterSpacing: "0.15em",
             }}
           >
             Our Mission
@@ -92,16 +84,15 @@ const Marqueeanimation = () => {
         </div>
 
         {/* Thin divider */}
-        <div className="mx-6 h-px bg-gradient-to-r from-transparent via-blue-100 to-transparent" />
+        <div className="mx-2 h-px bg-gradient-to-r from-transparent via-blue-100 to-transparent" />
 
         {/* Row 2 — right to left, slate text */}
         <div className="flex items-center">
           <div
-            className="flex-shrink-0 px-4 py-1 mr-4 rounded-full text-[10px] font-bold uppercase tracking-widest z-20 border border-blue-200"
+            className="flex-shrink-0 px-3.5 py-1 mr-4 rounded-md text-xs font-semibold z-20 border border-blue-200"
             style={{
               color: "#2563eb",
               background: "#eff6ff",
-              letterSpacing: "0.15em",
             }}
           >
             Our Values
@@ -115,7 +106,6 @@ const Marqueeanimation = () => {
           </div>
         </div>
       </div>
-    </>
   );
 };
 

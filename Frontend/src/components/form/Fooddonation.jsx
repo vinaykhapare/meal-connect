@@ -31,6 +31,7 @@ import AddIcon from "@mui/icons-material/Add";
 import SendIcon from "@mui/icons-material/Send";
 import ErrorIcon from "@mui/icons-material/Error";
 import RestaurantIcon from "@mui/icons-material/Restaurant";
+import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 
 /* ── Quick-add count buttons ── */
 const QUICK_VALUES = [8, 10, 15, 25, 50];
@@ -38,17 +39,16 @@ const QUICK_VALUES = [8, 10, 15, 25, 50];
 /* ── Step indicator ── */
 function StepDot({ active, done, label, num }) {
   return (
-    <div className="flex flex-col items-center gap-1">
+    <div className="flex flex-col items-center gap-1.5">
       <div className={`
-        w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300
+        w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold tabular-nums transition-[background-color,color,box-shadow] duration-200
         ${done  ? "bg-blue-600 text-white"  : ""}
         ${active && !done ? "bg-blue-100 text-blue-600 ring-2 ring-blue-400" : ""}
         ${!active && !done ? "bg-slate-100 text-slate-400" : ""}
       `}>
         {done ? "✓" : num}
       </div>
-      <span className={`text-[10px] font-medium whitespace-nowrap ${active ? "text-blue-600" : "text-slate-400"}`}
-        style={{ fontFamily: "'Sora', sans-serif" }}>
+      <span className={`text-[11px] font-medium whitespace-nowrap ${active ? "text-blue-600" : "text-slate-500"}`}>
         {label}
       </span>
     </div>
@@ -59,18 +59,17 @@ function StepDot({ active, done, label, num }) {
 function SectionCard({ icon, title, children, index }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.1, duration: 0.45 }}
+      transition={{ delay: index * 0.06, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden"
     >
       <div className="flex items-center gap-3 px-5 py-3.5 border-b border-slate-100 bg-slate-50/60">
-        <div className="w-7 h-7 rounded-lg flex items-center justify-center"
+        <div aria-hidden="true" className="w-7 h-7 rounded-lg flex items-center justify-center"
           style={{ background: "linear-gradient(135deg, #3b82f6, #1d4ed8)" }}>
-          <span className="text-white">{icon}</span>
+          <span className="text-white flex items-center">{icon}</span>
         </div>
-        <span className="text-sm font-semibold text-slate-700"
-          style={{ fontFamily: "'Sora', sans-serif" }}>
+        <span className="text-sm font-semibold text-slate-700">
           {title}
         </span>
       </div>
@@ -177,10 +176,6 @@ function Fooddonation() {
 
   return (
     <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Sora:wght@300;400;500;600&display=swap');
-      `}</style>
-
       {/* QR modal — shown after successful submission */}
       <QRModal
         open={qrData.open}
@@ -192,53 +187,33 @@ function Fooddonation() {
         }}
       />
 
-      <div className="relative min-h-screen bg-slate-50 py-12 px-4 md:px-8 overflow-hidden">
-
-        {/* Blobs */}
-        <div className="pointer-events-none fixed inset-0 z-0">
-          <div className="absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full bg-blue-100/50 blur-[110px]" />
-          <div className="absolute bottom-0 -left-20 w-80 h-80 rounded-full bg-blue-50/60 blur-[90px]" />
-        </div>
+      <div className="relative min-h-screen bg-slate-50 py-10 md:py-12 px-4 sm:px-8">
 
         <div className="relative z-10 max-w-2xl mx-auto flex flex-col gap-6">
 
           {/* ── Page header ── */}
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="flex flex-col items-center gap-3 text-center"
-          >
+          <div className="flex flex-col items-center gap-3 text-center">
             <Chip
               variant="soft" color="primary" size="sm"
-              startDecorator={<VolunteerActivismIcon sx={{ fontSize: 14 }} />}
-              sx={{ fontSize: "0.65rem", letterSpacing: "0.12em", textTransform: "uppercase", px: 2 }}
+              startDecorator={<VolunteerActivismIcon aria-hidden="true" sx={{ fontSize: 14 }} />}
+              sx={{ fontSize: "0.75rem", fontWeight: 600, px: 2 }}
             >
               Food Donation
             </Chip>
-            <h1
-              className="text-4xl font-black text-slate-800 leading-tight"
-              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-            >
+            <h1 className="text-3xl sm:text-4xl font-bold text-slate-800 leading-tight font-serif">
               Register your{" "}
               <span className="italic text-transparent bg-clip-text"
                 style={{ backgroundImage: "linear-gradient(135deg, #3b82f6, #1d4ed8)" }}>
                 donation
               </span>
             </h1>
-            <p className="text-slate-400 text-sm max-w-sm leading-relaxed"
-              style={{ fontFamily: "'Sora', sans-serif" }}>
+            <p className="text-slate-500 text-sm max-w-md leading-relaxed">
               Fill in the details below. Our team will coordinate pickup and ensure your food reaches those who need it.
             </p>
-          </motion.div>
+          </div>
 
           {/* ── Progress steps ── */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="flex items-start justify-center gap-0"
-          >
+          <div className="flex items-start justify-center gap-0 overflow-x-auto pb-1">
             {[
               { label: "Your Info",  done: filledBasic },
               { label: "Food Info",  done: filledFood },
@@ -253,32 +228,31 @@ function Fooddonation() {
                   active={!step.done && (i === 0 || arr[i - 1].done)}
                 />
                 {i < arr.length - 1 && (
-                  <div className={`w-12 h-px mb-5 mx-1 transition-colors duration-300 ${
+                  <div className={`w-8 sm:w-12 h-px mb-6 mx-1 transition-colors duration-200 ${
                     step.done ? "bg-blue-400" : "bg-slate-200"
                   }`} />
                 )}
               </div>
             ))}
-          </motion.div>
+          </div>
 
           {/* ── Success state ── */}
           <AnimatePresence>
             {submitted && (
               <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="flex flex-col items-center gap-4 py-16 bg-white rounded-2xl border border-blue-100 shadow-md text-center px-8"
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                className="flex flex-col items-center gap-4 py-14 bg-white rounded-2xl border border-blue-100 shadow-md text-center px-8"
               >
-                <div className="w-16 h-16 rounded-full flex items-center justify-center text-3xl"
+                <div aria-hidden="true" className="w-16 h-16 rounded-2xl flex items-center justify-center text-white"
                   style={{ background: "linear-gradient(135deg, #3b82f6, #1d4ed8)" }}>
-                  🎉
+                  <CheckCircleOutlineIcon sx={{ fontSize: 32 }} />
                 </div>
-                <h2 className="text-2xl font-black text-slate-800"
-                  style={{ fontFamily: "'Playfair Display', serif" }}>
-                  Donation Registered!
+                <h2 className="text-2xl font-bold text-slate-800 font-serif">
+                  Donation Registered
                 </h2>
-                <p className="text-slate-400 text-sm"
-                  style={{ fontFamily: "'Sora', sans-serif" }}>
+                <p className="text-slate-500 text-sm">
                   Thank you for your generosity. Redirecting to your dashboard…
                 </p>
               </motion.div>
@@ -324,8 +298,8 @@ function Fooddonation() {
                     onChange={handleSelectChange}
                     sx={{ borderRadius: "10px" }}
                   >
-                    <Option value="Veg">🥦 Vegetarian</Option>
-                    <Option value="Non-veg">🍗 Non-Vegetarian</Option>
+                    <Option value="Veg">Vegetarian</Option>
+                    <Option value="Non-veg">Non-Vegetarian</Option>
                   </Select>
                 </FormControl>
 
@@ -341,12 +315,11 @@ function Fooddonation() {
                         <button
                           key={v} type="button"
                           onClick={() => handleBoxClick(v)}
-                          className="flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold
+                          className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold tabular-nums
                             border border-blue-200 text-blue-600 bg-blue-50
-                            hover:bg-blue-100 hover:border-blue-400 transition-all duration-150"
-                          style={{ fontFamily: "'Sora', sans-serif" }}
+                            hover:bg-blue-100 hover:border-blue-400 transition-[background-color,border-color] duration-150"
                         >
-                          <AddIcon sx={{ fontSize: 12 }} />
+                          <AddIcon aria-hidden="true" sx={{ fontSize: 13 }} />
                           {v}
                         </button>
                       ))}
@@ -361,10 +334,8 @@ function Fooddonation() {
                         sx={{ borderRadius: "10px", flex: 1, "--Input-focusedThickness": "2px" }}
                       />
                       <div className="flex-shrink-0 px-4 py-2 rounded-xl bg-blue-50 border border-blue-100">
-                        <p className="text-[10px] text-blue-400 uppercase tracking-wider font-semibold"
-                          style={{ fontFamily: "'Sora', sans-serif" }}>Total</p>
-                        <p className="text-lg font-black text-blue-600 leading-none"
-                          style={{ fontFamily: "'Playfair Display', serif" }}>
+                        <p className="text-[11px] text-blue-500 font-medium">Total</p>
+                        <p className="text-lg font-bold text-blue-600 leading-none font-serif tabular-nums">
                           {formData.totalCount}
                         </p>
                       </div>
@@ -448,8 +419,8 @@ function Fooddonation() {
                       color="danger"
                       startDecorator={<ErrorIcon />}
                       endDecorator={
-                        <button onClick={() => setError("")}
-                          className="text-current opacity-60 hover:opacity-100 text-xs">✕</button>
+                        <button type="button" aria-label="Dismiss error" onClick={() => setError("")}
+                          className="text-current opacity-60 hover:opacity-100 text-xs px-1">✕</button>
                       }
                       sx={{ borderRadius: "12px", fontSize: "0.85rem" }}
                     >

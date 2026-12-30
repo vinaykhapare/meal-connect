@@ -58,93 +58,78 @@ export default function AgreementModal() {
 
   return (
     <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Sora:wght@400;500;600&display=swap');
-        @keyframes shake {
-          0%,100% { transform: translateX(0); }
-          20%      { transform: translateX(-6px); }
-          40%      { transform: translateX(6px); }
-          60%      { transform: translateX(-4px); }
-          80%      { transform: translateX(4px); }
-        }
-        .shake { animation: shake 0.45s ease; }
-      `}</style>
-
       {/* ── Trigger button ── */}
-      <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-        <Button
-          size="lg"
-          endDecorator={<ArrowForwardIcon />}
-          onClick={() => setOpen(true)}
-          sx={{
-            borderRadius: "100px",
-            fontWeight: 700,
-            px: 3.5,
-            background: "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)",
-            boxShadow: "0 4px 20px rgba(37,99,235,0.38)",
-            "&:hover": {
-              background: "linear-gradient(135deg, #2563eb 0%, #1e40af 100%)",
-              boxShadow: "0 8px 28px rgba(37,99,235,0.48)",
-            },
-            transition: "all 0.2s",
-            fontFamily: "'Sora', sans-serif",
-          }}
-        >
-          Proceed to Donation
-        </Button>
-      </motion.div>
+      <Button
+        size="lg"
+        endDecorator={<ArrowForwardIcon aria-hidden="true" />}
+        onClick={() => setOpen(true)}
+        sx={{
+          height: 46,
+          borderRadius: "10px",
+          fontWeight: 600,
+          px: 3,
+          background: "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)",
+          boxShadow: "0 4px 16px rgba(37,99,235,0.28)",
+          "&:hover": {
+            background: "linear-gradient(135deg, #2563eb 0%, #1e40af 100%)",
+            boxShadow: "0 6px 22px rgba(37,99,235,0.38)",
+          },
+          "&:active": { transform: "scale(0.98)" },
+          transition: "background-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease",
+        }}
+      >
+        Proceed to Donation
+      </Button>
 
       {/* ── Modal ── */}
       <Modal
         open={open}
         onClose={() => setOpen(false)}
-        sx={{ display: "flex", alignItems: "center", justifyContent: "center" }}
+        sx={{ display: "flex", alignItems: "center", justifyContent: "center", p: 2 }}
       >
         <ModalDialog
           sx={{
-            width: "min(92vw, 780px)",
+            width: "min(94vw, 780px)",
             maxHeight: "92vh",
             p: 0,
             overflow: "hidden",
-            borderRadius: "24px",
+            borderRadius: "20px",
             border: "1px solid",
             borderColor: "primary.100",
-            boxShadow: "0 32px 80px rgba(30,58,138,0.22)",
+            boxShadow: "0 24px 64px rgba(30,58,138,0.22)",
           }}
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col h-full"
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col max-h-[92vh]"
           >
 
             {/* ── Modal header ── */}
             <div
-              className="flex items-center justify-between px-6 py-4 border-b border-slate-100"
+              className="flex items-center justify-between px-6 py-4 border-b border-slate-100 flex-shrink-0"
               style={{ background: "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)" }}
             >
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
+                <div aria-hidden="true" className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
                   <GavelIcon sx={{ color: "white", fontSize: 20 }} />
                 </div>
                 <div>
-                  <h3
-                    className="text-white font-black text-lg leading-tight"
-                    style={{ fontFamily: "'Playfair Display', serif" }}
-                  >
+                  <h3 className="text-white font-bold text-lg leading-tight font-serif">
                     Agreement Policy
                   </h3>
-                  <p className="text-blue-100 text-xs"
-                    style={{ fontFamily: "'Sora', sans-serif" }}>
+                  <p className="text-blue-100 text-xs">
                     Please read carefully before proceeding
                   </p>
                 </div>
               </div>
 
               <button
+                type="button"
+                aria-label="Close agreement dialog"
                 onClick={() => setOpen(false)}
-                className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors duration-150"
+                className="w-9 h-9 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors duration-150"
               >
                 <CloseIcon sx={{ color: "white", fontSize: 18 }} />
               </button>
@@ -178,7 +163,7 @@ export default function AgreementModal() {
                   variant="soft"
                   color="primary"
                   size="sm"
-                  sx={{ fontSize: "0.6rem", letterSpacing: "0.12em", textTransform: "uppercase", width: "fit-content" }}
+                  sx={{ fontSize: "0.75rem", fontWeight: 600, width: "fit-content" }}
                 >
                   Donation Terms
                 </Chip>
@@ -243,25 +228,24 @@ export default function AgreementModal() {
                   variant="plain"
                   color="neutral"
                   onClick={() => setOpen(false)}
-                  sx={{ borderRadius: "100px", fontFamily: "'Sora', sans-serif" }}
+                  sx={{ borderRadius: "10px" }}
                 >
                   Cancel
                 </Button>
                 <Button
                   variant="solid"
                   color="primary"
-                  endDecorator={<ArrowForwardIcon sx={{ fontSize: 16 }} />}
+                  endDecorator={<ArrowForwardIcon aria-hidden="true" sx={{ fontSize: 16 }} />}
                   onClick={handleContinue}
                   sx={{
-                    borderRadius: "100px",
-                    fontWeight: 700,
+                    borderRadius: "10px",
+                    fontWeight: 600,
                     px: 3,
                     background: agreed
                       ? "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)"
                       : undefined,
-                    boxShadow: agreed ? "0 4px 16px rgba(37,99,235,0.30)" : "none",
-                    transition: "all 0.2s",
-                    fontFamily: "'Sora', sans-serif",
+                    boxShadow: agreed ? "0 4px 14px rgba(37,99,235,0.28)" : "none",
+                    transition: "background-color 0.16s ease, box-shadow 0.16s ease",
                   }}
                   disabled={!agreed}
                 >

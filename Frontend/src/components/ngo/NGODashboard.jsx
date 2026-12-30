@@ -106,10 +106,10 @@ function StatCard({ label, value, icon: Icon, accent }) {
             <Icon sx={{ fontSize: 18, color: accent }} />
           </div>
         </div>
-        <Typography variant="h4" fontWeight={800} sx={{ color: "#1a1a2e", lineHeight: 1 }}>
+        <Typography variant="h4" fontWeight={700} sx={{ color: "#1a1a2e", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>
           {value}
         </Typography>
-        <Typography variant="caption" sx={{ color: "#64748b", mt: 0.5, display: "block" }}>
+        <Typography variant="caption" sx={{ color: "#64748b", mt: 0.75, display: "block", fontSize: "0.75rem" }}>
           {label}
         </Typography>
       </Paper>
@@ -210,7 +210,7 @@ function NGODashboard() {
 
   const handleQRSuccess = () => {
     setScanQR({ open: false, donationId: "", donorName: "" });
-    setSuccessMsg("✅ Donation confirmed via QR scan!");
+    setSuccessMsg("Donation confirmed via QR scan");
     setTimeout(() => setSuccessMsg(""), 4000);
     fetchNearbyDonations();
   };
@@ -232,7 +232,7 @@ function NGODashboard() {
               : d
           )
         );
-        setSuccessMsg("✅ Donation accepted! You can now scan the donor's QR code.");
+        setSuccessMsg("Donation accepted. You can now scan the donor's QR code.");
         setTimeout(() => setSuccessMsg(""), 4000);
       } else {
         setError(data.message || "Failed to accept donation");
@@ -386,12 +386,15 @@ function NGODashboard() {
               {/* Accent bar */}
               <div className="h-1.5 w-full bg-gradient-to-r from-[#3b5bdb] via-[#4f46e5] to-[#6366f1]" />
 
-              {/* Overview content — rendered directly, no tabs */}
-              <Box sx={{ borderBottom: "1px solid #f1f5f9", px: 3, pt: 1, background: "#fafafa" }}>
+              {/* Tab navigation */}
+              <Box sx={{ borderBottom: "1px solid #f1f5f9", px: { xs: 1, sm: 3 }, pt: 1, background: "#fafafa" }}>
                 <Tabs
                   value={tabIndex}
                   onChange={(_, val) => setTabIndex(val)}
                   aria-label="NGO dashboard tabs"
+                  variant="scrollable"
+                  scrollButtons="auto"
+                  allowScrollButtonsMobile
                   TabIndicatorProps={{
                     style: {
                       background: "linear-gradient(90deg, #3b5bdb, #4f46e5)",
@@ -492,24 +495,23 @@ function NGODashboard() {
                       </div>
                     ) : (
                       <TableContainer
+                        className="mc-scroll"
                         sx={{
                           borderRadius: "14px",
                           border: "1px solid #f1f5f9",
-                          overflow: "hidden",
+                          overflowX: "auto",
                         }}
                       >
-                        <Table size="small" aria-label="Nearby food donations">
+                        <Table size="small" aria-label="Nearby food donations" sx={{ minWidth: 860 }}>
                           <TableHead>
                             <TableRow sx={{ background: "#f8fafc" }}>
                               {["Donor Name", "Food Type", "Quantity", "Location", "Contact", "Expiry", "Status", "Accept", "Update", "QR"].map((h) => (
                                 <TableCell
                                   key={h}
                                   sx={{
-                                    fontWeight: 700,
-                                    fontSize: "0.72rem",
+                                    fontWeight: 600,
+                                    fontSize: "0.75rem",
                                     color: "#64748b",
-                                    textTransform: "uppercase",
-                                    letterSpacing: "0.05em",
                                     borderBottom: "1px solid #f1f5f9",
                                     py: 1.5,
                                     whiteSpace: "nowrap",

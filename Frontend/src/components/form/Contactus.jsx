@@ -52,21 +52,19 @@ const contactInfo = [
 function InfoRow({ icon, label, value, href, index }) {
   const Inner = (
     <motion.div
-      initial={{ opacity: 0, x: -20 }}
+      initial={{ opacity: 0, x: -16 }}
       animate={{ opacity: 1, x: 0 }}
-      transition={{ delay: 0.4 + index * 0.12, duration: 0.45 }}
+      transition={{ delay: 0.2 + index * 0.08, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className="flex items-start gap-4 group"
     >
-      <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center flex-shrink-0 text-white group-hover:bg-white/25 transition-colors duration-200">
+      <div aria-hidden="true" className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center flex-shrink-0 text-white group-hover:bg-white/25 transition-colors duration-150">
         {icon}
       </div>
       <div>
-        <p className="text-blue-200 text-[10px] uppercase tracking-widest font-semibold mb-0.5"
-          style={{ fontFamily: "'Sora', sans-serif" }}>
+        <p className="text-blue-200 text-xs font-medium mb-0.5">
           {label}
         </p>
-        <p className="text-white text-sm font-medium leading-snug"
-          style={{ fontFamily: "'Sora', sans-serif" }}>
+        <p className="text-white text-sm font-medium leading-snug">
           {value}
         </p>
       </div>
@@ -74,7 +72,7 @@ function InfoRow({ icon, label, value, href, index }) {
   );
 
   return href ? (
-    <a href={href} className="no-underline">{Inner}</a>
+    <a href={href} className="no-underline rounded-lg">{Inner}</a>
   ) : Inner;
 }
 
@@ -82,24 +80,21 @@ function InfoRow({ icon, label, value, href, index }) {
 function BottomCard({ icon, label, value, index }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.1, duration: 0.4 }}
-      whileHover={{ y: -4, transition: { duration: 0.2 } }}
-      className="flex items-center gap-4 bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-blue-100 transition-all duration-300 px-5 py-4"
+      transition={{ delay: index * 0.06, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      className="flex items-center gap-4 bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-blue-100 transition-[box-shadow,border-color] duration-200 px-5 py-4"
     >
-      <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+      <div aria-hidden="true" className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
         style={{ background: "linear-gradient(135deg, #3b82f6, #1d4ed8)" }}>
-        <span className="text-white">{icon}</span>
+        <span className="text-white flex items-center">{icon}</span>
       </div>
-      <div>
-        <p className="text-[10px] uppercase tracking-widest text-slate-400 font-semibold mb-0.5"
-          style={{ fontFamily: "'Sora', sans-serif" }}>
+      <div className="min-w-0">
+        <p className="text-xs text-slate-400 font-medium mb-0.5">
           {label}
         </p>
-        <p className="text-sm font-semibold text-slate-700"
-          style={{ fontFamily: "'Sora', sans-serif" }}>
+        <p className="text-sm font-semibold text-slate-700 truncate">
           {value}
         </p>
       </div>
@@ -150,11 +145,6 @@ function Contactus() {
   ];
 
   return (
-    <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Sora:wght@300;400;500;600&display=swap');
-      `}</style>
-
       <div className="flex flex-col min-h-screen bg-slate-50">
 
         {/* ══════════════════════════════
@@ -164,7 +154,7 @@ function Contactus() {
 
           {/* ── Left: image panel ── */}
           <div
-            className="lg:w-[42%] flex-shrink-0 relative flex flex-col justify-between p-10 min-h-[420px]"
+            className="lg:w-[42%] flex-shrink-0 relative flex flex-col justify-between p-8 sm:p-10 min-h-[380px]"
             style={{
               backgroundImage: `linear-gradient(160deg, rgba(29,78,216,0.82) 0%, rgba(15,23,42,0.88) 100%), url(${Image})`,
               backgroundPosition: "center",
@@ -173,6 +163,7 @@ function Contactus() {
           >
             {/* Dot pattern overlay */}
             <div
+              aria-hidden="true"
               className="absolute inset-0 opacity-10 pointer-events-none"
               style={{
                 backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)",
@@ -181,41 +172,31 @@ function Contactus() {
             />
 
             {/* Top: heading */}
-            <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="relative z-10 flex flex-col gap-3"
-            >
+            <div className="relative z-10 flex flex-col gap-3">
               <Chip
                 variant="soft"
                 size="sm"
                 sx={{
                   width: "fit-content",
-                  fontSize: "0.6rem",
-                  letterSpacing: "0.15em",
-                  textTransform: "uppercase",
-                  bgcolor: "rgba(255,255,255,0.15)",
+                  fontSize: "0.75rem",
+                  fontWeight: 600,
+                  bgcolor: "rgba(255,255,255,0.16)",
                   color: "white",
                   px: 1.5,
                 }}
               >
-                Get In Touch
+                Get in touch
               </Chip>
 
-              <h2
-                className="text-4xl font-black text-white leading-tight"
-                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-              >
+              <h1 className="text-3xl sm:text-4xl font-bold text-white leading-tight font-serif">
                 Contact{" "}
                 <span className="italic text-blue-300">Information</span>
-              </h2>
+              </h1>
 
-              <p className="text-blue-100 text-sm leading-relaxed max-w-xs"
-                style={{ fontFamily: "'Sora', sans-serif" }}>
-                Feel free to reach out with any questions or concerns. We're here to help.
+              <p className="text-blue-100 text-sm leading-relaxed max-w-xs">
+                Feel free to reach out with any questions or concerns. We&apos;re here to help.
               </p>
-            </motion.div>
+            </div>
 
             {/* Middle: contact rows */}
             <div className="relative z-10 flex flex-col gap-6 my-10">
@@ -225,34 +206,25 @@ function Contactus() {
             </div>
 
             {/* Bottom: response time badge */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.8 }}
-              className="relative z-10 flex items-center gap-2 px-4 py-3 rounded-xl bg-white/10 border border-white/20 w-fit"
-            >
-              <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-              <span className="text-white text-xs font-medium"
-                style={{ fontFamily: "'Sora', sans-serif" }}>
+            <div className="relative z-10 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 w-fit">
+              <span aria-hidden="true" className="w-2 h-2 rounded-full bg-green-400" />
+              <span className="text-white text-xs font-medium">
                 Typically replies within 24 hours
               </span>
-            </motion.div>
+            </div>
           </div>
 
           {/* ── Right: form ── */}
-          <div className="flex-1 flex items-center justify-center p-8 md:p-14 bg-white">
+          <div className="flex-1 flex items-center justify-center p-6 sm:p-10 md:p-14 bg-white">
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
+              initial={{ opacity: 0, x: 18 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.55, delay: 0.1 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className="w-full max-w-lg"
             >
               {/* Form header */}
               <div className="flex flex-col gap-2 mb-8">
-                <h3
-                  className="text-3xl font-black text-slate-800 leading-tight"
-                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                >
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-800 leading-tight font-serif">
                   Send us a{" "}
                   <span
                     className="italic text-transparent bg-clip-text"
@@ -260,10 +232,9 @@ function Contactus() {
                   >
                     message
                   </span>
-                </h3>
-                <p className="text-slate-400 text-sm"
-                  style={{ fontFamily: "'Sora', sans-serif" }}>
-                  We'll get back to you as soon as possible.
+                </h2>
+                <p className="text-slate-500 text-sm">
+                  We&apos;ll get back to you as soon as possible.
                 </p>
               </div>
 
@@ -271,16 +242,16 @@ function Contactus() {
               <AnimatePresence>
                 {status.message && (
                   <motion.div
-                    initial={{ opacity: 0, y: -10 }}
+                    initial={{ opacity: 0, y: -8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
+                    exit={{ opacity: 0, y: -8 }}
                     className="mb-6"
                   >
                     <Alert
                       color={status.type === "success" ? "success" : "danger"}
                       startDecorator={status.type === "success" ? <CheckCircleIcon /> : <ErrorIcon />}
                       endDecorator={
-                        <button onClick={() => setStatus({ message: "", type: "" })}
+                        <button type="button" aria-label="Dismiss status message" onClick={() => setStatus({ message: "", type: "" })}
                           className="text-current opacity-60 hover:opacity-100 transition-opacity">
                           <CloseIcon sx={{ fontSize: 16 }} />
                         </button>
@@ -388,18 +359,16 @@ function Contactus() {
         {/* ══════════════════════════════
             BOTTOM INFO CARDS
         ══════════════════════════════ */}
-        <div className="bg-slate-50 border-t border-slate-100 px-8 py-10 relative overflow-hidden">
-          {/* Blob */}
-          <div className="pointer-events-none absolute right-0 top-0 w-64 h-64 rounded-full bg-blue-100/40 blur-[80px]" />
+        <div className="bg-slate-50 border-t border-slate-100 px-6 sm:px-8 py-12 relative">
 
-          <div className="relative z-10 max-w-[1240px] mx-auto flex flex-col gap-6">
+          <div className="relative z-10 max-w-[1280px] mx-auto flex flex-col gap-6">
             <div className="flex items-center gap-3">
               <div className="flex-1 h-px bg-gradient-to-r from-transparent via-blue-200 to-transparent" />
               <Chip
                 variant="soft"
                 color="primary"
                 size="sm"
-                sx={{ fontSize: "0.6rem", letterSpacing: "0.15em", textTransform: "uppercase", px: 2 }}
+                sx={{ fontSize: "0.75rem", fontWeight: 600, px: 2 }}
               >
                 Find Us
               </Chip>
@@ -420,7 +389,6 @@ function Contactus() {
         </div>
 
       </div>
-    </>
   );
 }
 

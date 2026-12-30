@@ -52,20 +52,19 @@ function ImgTile({ src, alt = "", className = "", tint = false, tall = false }) 
 function MissionWord({ word, accent = false, delay = "0s" }) {
   return (
     <div
-      className="flex items-center justify-center rounded-2xl select-none"
+      className="flex items-center justify-center rounded-2xl select-none px-3"
       style={{ animationDelay: delay }}
     >
       <span
         className={`
-          font-black leading-none tracking-tighter text-center
+          font-bold leading-none tracking-tight text-center font-serif
           ${accent
             ? "text-transparent bg-clip-text"
             : "text-slate-800"
           }
         `}
         style={{
-          fontFamily: "'Playfair Display', Georgia, serif",
-          fontSize: "clamp(3rem, 6vw, 6rem)",
+          fontSize: "clamp(2.1rem, 5.2vw, 4.75rem)",
           ...(accent
             ? { backgroundImage: "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)" }
             : {}),
@@ -106,49 +105,38 @@ function Textdonation() {
 
   return (
     <>
-      {/* ── Font injection ── */}
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Sora:wght@400;600&display=swap');
-
         .reveal-tile {
           opacity: 0;
-          transform: translateY(32px);
-          transition: opacity 0.65s ease, transform 0.65s ease;
+          transform: translateY(20px);
+          transition: opacity 0.55s cubic-bezier(0.22,1,0.36,1), transform 0.55s cubic-bezier(0.22,1,0.36,1);
         }
         .tile-visible {
           opacity: 1;
           transform: translateY(0);
         }
-        .reveal-tile:nth-child(1) { transition-delay: 0.00s; }
-        .reveal-tile:nth-child(2) { transition-delay: 0.08s; }
-        .reveal-tile:nth-child(3) { transition-delay: 0.16s; }
-        .reveal-tile:nth-child(4) { transition-delay: 0.24s; }
-        .reveal-tile:nth-child(5) { transition-delay: 0.08s; }
-        .reveal-tile:nth-child(6) { transition-delay: 0.16s; }
-        .reveal-tile:nth-child(7) { transition-delay: 0.24s; }
-        .reveal-tile:nth-child(8) { transition-delay: 0.32s; }
+        .reveal-tile:nth-child(2) { transition-delay: 0.06s; }
+        .reveal-tile:nth-child(3) { transition-delay: 0.12s; }
+        .reveal-tile:nth-child(4) { transition-delay: 0.18s; }
+        @media (prefers-reduced-motion: reduce) {
+          .reveal-tile { opacity: 1; transform: none; }
+        }
       `}</style>
 
       <section
         ref={sectionRef}
-        className="relative w-full bg-slate-50 py-20 px-6 md:px-14 overflow-hidden"
+        className="relative w-full bg-slate-50 py-14 md:py-20 px-5 sm:px-8"
       >
-        {/* ── Decorative background blobs ── */}
-        <div className="pointer-events-none absolute inset-0 z-0">
-          <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-blue-100/60 blur-[100px]" />
-          <div className="absolute bottom-10 left-0 w-80 h-80 rounded-full bg-blue-50/80 blur-[80px]" />
-        </div>
-
-        <div className="relative z-10 max-w-[1240px] mx-auto flex flex-col gap-16">
+        <div className="relative z-10 max-w-[1280px] mx-auto flex flex-col gap-4 md:gap-5">
 
           {/* ── Section label ── */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 mb-4">
             <div className="flex-1 h-px bg-gradient-to-r from-transparent via-blue-200 to-transparent" />
             <Chip
               variant="soft"
               color="primary"
               size="sm"
-              sx={{ fontSize: "0.65rem", letterSpacing: "0.15em", textTransform: "uppercase", px: 2 }}
+              sx={{ fontSize: "0.75rem", fontWeight: 600, px: 2 }}
             >
               Who We Are
             </Chip>
@@ -158,7 +146,7 @@ function Textdonation() {
           {/* ════════════════════════
               ROW 1 — "Our"
           ════════════════════════ */}
-          <div className="grid grid-cols-4 grid-rows-1 gap-4 h-52 md:h-64">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[160px] md:auto-rows-[230px]">
 
             <div className="reveal-tile col-span-1 h-full">
               <ImgTile src={img1} alt="Food donation" className="h-full" tint />
@@ -181,7 +169,7 @@ function Textdonation() {
           {/* ════════════════════════
               ROW 2 — "Mission:"
           ════════════════════════ */}
-          <div className="grid grid-cols-4 gap-4 h-52 md:h-64">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[160px] md:auto-rows-[230px]">
 
             <div className="reveal-tile col-span-1 h-full">
               <ImgTile src={img4} alt="Join us" className="h-full" />
@@ -192,9 +180,10 @@ function Textdonation() {
             </div>
 
             {/* Word: MISSION — spans 2 cols for visual weight */}
-            <div className="reveal-tile col-span-2 flex items-center justify-center bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl shadow-lg h-full relative overflow-hidden">
+            <div className="reveal-tile col-span-2 flex items-center justify-center bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl shadow-md h-full relative overflow-hidden">
               {/* subtle grid pattern */}
               <div
+                aria-hidden="true"
                 className="absolute inset-0 opacity-10"
                 style={{
                   backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)",
@@ -202,11 +191,8 @@ function Textdonation() {
                 }}
               />
               <span
-                className="relative z-10 font-black text-white leading-none tracking-tighter text-center"
-                style={{
-                  fontFamily: "'Playfair Display', Georgia, serif",
-                  fontSize: "clamp(3rem, 5.5vw, 5.5rem)",
-                }}
+                className="relative z-10 font-bold text-white leading-none tracking-tight text-center font-serif"
+                style={{ fontSize: "clamp(2.25rem, 5vw, 4.75rem)" }}
               >
                 Mission:
               </span>
@@ -216,24 +202,20 @@ function Textdonation() {
           {/* ════════════════════════
               ROW 3 — "Nourish"
           ════════════════════════ */}
-          <div className="grid grid-cols-4 gap-4 h-52 md:h-64">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[160px] md:auto-rows-[230px]">
 
             {/* Word: NOURISH — spans 2 cols */}
             <div className="reveal-tile col-span-2 flex flex-col items-center justify-center gap-3 bg-white rounded-2xl shadow-sm border border-slate-100 h-full px-6">
               <span
-                className="font-black leading-none tracking-tighter text-center text-transparent bg-clip-text"
+                className="font-bold leading-none tracking-tight text-center text-transparent bg-clip-text font-serif"
                 style={{
-                  fontFamily: "'Playfair Display', Georgia, serif",
-                  fontSize: "clamp(3rem, 5.5vw, 5.5rem)",
+                  fontSize: "clamp(2.25rem, 5vw, 4.75rem)",
                   backgroundImage: "linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)",
                 }}
               >
                 Nourish
               </span>
-              <p
-                className="text-slate-400 text-sm text-center leading-relaxed max-w-[220px]"
-                style={{ fontFamily: "'Sora', sans-serif" }}
-              >
+              <p className="text-slate-500 text-sm text-center leading-relaxed max-w-[240px]">
                 Connecting surplus food to families who need it most.
               </p>
             </div>
@@ -250,7 +232,7 @@ function Textdonation() {
           {/* ════════════════════════
               ROW 4 — "lives."
           ════════════════════════ */}
-          <div className="grid grid-cols-4 gap-4 h-52 md:h-64">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[160px] md:auto-rows-[230px]">
 
             <div className="reveal-tile col-span-1 h-full">
               <ImgTile src={img8} alt="Helping hand" className="h-full" />
@@ -273,23 +255,23 @@ function Textdonation() {
           {/* ════════════════════════
               BOTTOM — extra images + CTA
           ════════════════════════ */}
-          <div className="grid grid-cols-3 gap-4 h-48">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 auto-rows-[180px]">
 
             <div className="reveal-tile col-span-1 h-full">
               <ImgTile src={img11} alt="Field work" className="h-full" tint />
             </div>
 
             {/* CTA card */}
-            <div className="reveal-tile col-span-1 flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl shadow-lg h-full px-6 text-center relative overflow-hidden">
+            <div className="reveal-tile col-span-1 flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl shadow-md h-full px-6 text-center relative overflow-hidden">
               <div
+                aria-hidden="true"
                 className="absolute inset-0 opacity-10"
                 style={{
                   backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)",
                   backgroundSize: "20px 20px",
                 }}
               />
-              <p className="relative z-10 text-white font-semibold text-base leading-snug"
-                style={{ fontFamily: "'Sora', sans-serif" }}>
+              <p className="relative z-10 text-white font-semibold text-base leading-snug">
                 Ready to make a difference?
               </p>
               <Button
@@ -297,21 +279,20 @@ function Textdonation() {
                 to="/donate"
                 size="sm"
                 variant="solid"
-                endDecorator={<ArrowForwardIcon fontSize="small" />}
+                endDecorator={<ArrowForwardIcon aria-hidden="true" fontSize="small" />}
                 sx={{
                   position: "relative",
                   zIndex: 10,
-                  borderRadius: "100px",
+                  borderRadius: "10px",
                   background: "white",
                   color: "#1d4ed8",
-                  fontWeight: 700,
+                  fontWeight: 600,
                   px: 2.5,
                   "&:hover": {
                     background: "#eff6ff",
-                    transform: "translateY(-2px)",
-                    boxShadow: "0 8px 24px rgba(0,0,0,0.20)",
+                    boxShadow: "0 6px 18px rgba(0,0,0,0.18)",
                   },
-                  transition: "all 0.2s",
+                  transition: "background-color 0.16s ease, box-shadow 0.16s ease",
                 }}
               >
                 Donate Food

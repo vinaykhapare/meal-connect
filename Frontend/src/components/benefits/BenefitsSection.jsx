@@ -1,5 +1,3 @@
-import React from 'react';
-import { Box, Typography } from '@mui/joy';
 import RestaurantIcon from '@mui/icons-material/Restaurant';
 import VolunteerActivismIcon from '@mui/icons-material/VolunteerActivism';
 import PublicIcon from '@mui/icons-material/Public';
@@ -14,7 +12,7 @@ const benefits = [
     description:
       "Help tackle one of humanity's most solvable crises. Excess food from your kitchen or business can feed real people instead of filling landfills.",
     image:
-      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=75&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&q=80&auto=format&fit=crop",
   },
   {
     title: "Feed the Hungry",
@@ -25,7 +23,7 @@ const benefits = [
     description:
       "One donation, multiplied. Your contribution directly reaches individuals and families experiencing food insecurity in your own community.",
     image:
-      "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&q=75&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=700&q=80&auto=format&fit=crop",
   },
   {
     title: "Environmental Impact",
@@ -36,251 +34,176 @@ const benefits = [
     description:
       "Food rotting in landfills emits methane — a greenhouse gas far more potent than CO₂. Donating food is one of the highest-impact climate actions you can take.",
     image:
-      "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=600&q=75&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=700&q=80&auto=format&fit=crop",
   },
 ];
 
-const styles = {
-  root: {
-    fontFamily: "'DM Sans', sans-serif",
-    padding: "3rem 1.5rem 4rem",
-    position: "relative",
-    overflow: "hidden",
-    backgroundColor: "#f8f9fa",
-  },
-  decorCircle: {
-    position: "absolute",
-    top: -60,
-    right: -80,
-    width: 340,
-    height: 340,
-    borderRadius: "50%",
-    background: "#e8f0e0",
-    opacity: 0.5,
-    pointerEvents: "none",
-  },
-  eyebrow: {
-    fontSize: 11,
-    fontWeight: 500,
-    letterSpacing: "0.18em",
-    textTransform: "uppercase",
-    color: "#3B6D11",
-    margin: "0 0 0.75rem",
-  },
-  sectionTitle: {
-    fontFamily: "'Playfair Display', serif",
-    fontSize: "clamp(2rem, 5vw, 3.2rem)",
-    fontWeight: 700,
-    color: "#1a1a1a",
-    lineHeight: 1.12,
-    margin: "0 0 1rem",
-    maxWidth: 520,
-  },
-  titleAccent: {
-    fontStyle: "italic",
-    color: "#3B6D11",
-  },
-  sectionSub: {
-    fontSize: 15,
-    fontWeight: 300,
-    color: "#666",
-    maxWidth: 480,
-    lineHeight: 1.7,
-    margin: "0 0 3rem",
-  },
-  grid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-    gap: "1.25rem",
-  },
-  card: {
-    background: "#fff",
-    border: "0.5px solid #e0e0e0",
-    borderRadius: 16,
-    overflow: "hidden",
-    cursor: "pointer",
-    transition: "transform 0.25s ease, border-color 0.25s ease",
-  },
-  imgWrap: {
-    height: 200,
-    overflow: "hidden",
-    position: "relative",
-  },
-  img: {
-    width: "100%",
-    height: "100%",
-    objectFit: "cover",
-    display: "block",
-    transition: "transform 0.45s ease",
-  },
-  imgOverlay: {
-    position: "absolute",
-    inset: 0,
-    background: "linear-gradient(to top, rgba(0,0,0,0.35) 0%, transparent 55%)",
-  },
-  tag: {
-    position: "absolute",
-    bottom: 12,
-    left: 14,
-    fontSize: 11,
-    fontWeight: 500,
-    letterSpacing: "0.1em",
-    textTransform: "uppercase",
-    color: "#fff",
-    background: "rgba(59,109,17,0.85)",
-    padding: "4px 10px",
-    borderRadius: 20,
-  },
-  cardBody: {
-    padding: "1.25rem 1.25rem 1.5rem",
-  },
-  iconRow: {
-    display: "flex",
-    alignItems: "center",
-    gap: 10,
-    marginBottom: "0.75rem",
-  },
-  iconBox: {
-    width: 36,
-    height: 36,
-    borderRadius: 10,
-    background: "#EAF3DE",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    flexShrink: 0,
-  },
-  stat: {
-    fontFamily: "'Playfair Display', serif",
-    fontSize: "1.6rem",
-    fontWeight: 700,
-    color: "#3B6D11",
-    lineHeight: 1,
-  },
-  statLabel: {
-    fontSize: 11,
-    color: "#888",
-    fontWeight: 400,
-  },
-  cardTitle: {
-    fontFamily: "'Playfair Display', serif",
-    fontSize: "1.15rem",
-    fontWeight: 700,
-    color: "#1a1a1a",
-    margin: "0 0 0.5rem",
-    lineHeight: 1.25,
-  },
-  cardDesc: {
-    fontSize: 13.5,
-    fontWeight: 300,
-    color: "#555",
-    lineHeight: 1.65,
-    margin: 0,
-  },
-  ctaRow: {
-    marginTop: "2.5rem",
-    display: "flex",
-    gap: 12,
-    flexWrap: "wrap",
-    alignItems: "center",
-  },
-  ctaPrimary: {
-    background: "#3B6D11",
-    color: "#fff",
-    border: "none",
-    borderRadius: 8,
-    padding: "0.7rem 1.5rem",
-    fontSize: 14,
-    fontWeight: 500,
-    fontFamily: "'DM Sans', sans-serif",
-    cursor: "pointer",
-  },
-  ctaSecondary: {
-    background: "none",
-    color: "#555",
-    border: "0.5px solid #ccc",
-    borderRadius: 8,
-    padding: "0.7rem 1.5rem",
-    fontSize: 14,
-    fontWeight: 400,
-    fontFamily: "'DM Sans', sans-serif",
-    cursor: "pointer",
-  },
-};
-
-function BenefitCard({ benefit }) {
-  const [hovered, setHovered] = React.useState(false);
-
+function FeaturedBenefitCard({ benefit }) {
   return (
-    <div
-      style={{
-        ...styles.card,
-        transform: hovered ? "translateY(-5px)" : "translateY(0)",
-        borderColor: hovered ? "#bbb" : "#e0e0e0",
-      }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+    <article
+      className="group grid grid-cols-1 md:grid-cols-[1.15fr_1fr] bg-white rounded-2xl overflow-hidden border border-[#e0e0e0] shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-[#bdd49a] hover:shadow-md"
     >
-      <div style={styles.imgWrap}>
+      <div className="relative h-64 md:h-full md:min-h-[300px] overflow-hidden">
         <img
           src={benefit.image}
           alt={benefit.title}
-          style={{
-            ...styles.img,
-            transform: hovered ? "scale(1.05)" : "scale(1)",
-          }}
+          className="w-full h-full object-cover block transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
-        <div style={styles.imgOverlay} />
-        <span style={styles.tag}>{benefit.tag}</span>
+        <span
+          className="absolute top-4 left-4 text-xs font-semibold text-white px-2.5 py-1 rounded-md"
+          style={{ background: "rgba(59,109,17,0.9)" }}
+        >
+          {benefit.tag}
+        </span>
       </div>
 
-      <div style={styles.cardBody}>
-        <div style={styles.iconRow}>
-          <div style={styles.iconBox}>{benefit.icon}</div>
-          <div>
-            <div style={styles.stat}>{benefit.stat}</div>
-            <div style={styles.statLabel}>{benefit.statLabel}</div>
+      <div className="p-7 sm:p-9 lg:p-10 flex flex-col justify-between gap-6">
+        <div>
+          <div className="flex items-center gap-3 mb-6">
+            <div
+              aria-hidden="true"
+              className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+              style={{ background: "#EAF3DE" }}
+            >
+              {benefit.icon}
+            </div>
+            <span className="text-xs font-semibold" style={{ color: "#3B6D11" }}>
+              Core impact
+            </span>
           </div>
+
+          <h3
+            className="text-2xl sm:text-[1.75rem] font-bold leading-tight mb-3 font-serif"
+            style={{ color: "#1a1a1a" }}
+          >
+            {benefit.title}
+          </h3>
+          <p className="text-[15px] leading-[1.65]" style={{ color: "#555" }}>
+            {benefit.description}
+          </p>
         </div>
-        <h3 style={styles.cardTitle}>{benefit.title}</h3>
-        <p style={styles.cardDesc}>{benefit.description}</p>
+
+        <div className="pt-5 border-t border-[#e0e0e0]/80 flex items-baseline gap-3">
+          <span
+            className="text-4xl font-bold font-serif tabular-nums leading-none"
+            style={{ color: "#3B6D11" }}
+          >
+            {benefit.stat}
+          </span>
+          <span className="text-sm" style={{ color: "#666" }}>
+            {benefit.statLabel}
+          </span>
+        </div>
       </div>
-    </div>
+    </article>
+  );
+}
+
+function SecondaryBenefitCard({ benefit }) {
+  return (
+    <article
+      className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-[#e0e0e0] shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-[#bdd49a] hover:shadow-md"
+    >
+      <div className="relative h-56 overflow-hidden">
+        <img
+          src={benefit.image}
+          alt={benefit.title}
+          className="w-full h-full object-cover block transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+        />
+        <span
+          className="absolute top-4 left-4 text-xs font-semibold text-white px-2.5 py-1 rounded-md"
+          style={{ background: "rgba(59,109,17,0.9)" }}
+        >
+          {benefit.tag}
+        </span>
+      </div>
+
+      <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5">
+        <div>
+          <div className="flex items-center gap-3 mb-4">
+            <div
+              aria-hidden="true"
+              className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
+              style={{ background: "#EAF3DE" }}
+            >
+              {benefit.icon}
+            </div>
+            <h3
+              className="text-xl font-bold leading-snug font-serif"
+              style={{ color: "#1a1a1a" }}
+            >
+              {benefit.title}
+            </h3>
+          </div>
+          <p className="text-sm leading-[1.65]" style={{ color: "#555" }}>
+            {benefit.description}
+          </p>
+        </div>
+
+        <div className="pt-4 border-t border-[#e0e0e0]/80 flex items-baseline gap-2.5">
+          <span
+            className="text-3xl font-bold font-serif tabular-nums leading-none"
+            style={{ color: "#3B6D11" }}
+          >
+            {benefit.stat}
+          </span>
+          <span className="text-xs sm:text-[13px]" style={{ color: "#666" }}>
+            {benefit.statLabel}
+          </span>
+        </div>
+      </div>
+    </article>
   );
 }
 
 function BenefitsSection() {
+  const [featured, ...rest] = benefits;
+
   return (
-    <>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap"
-        rel="stylesheet"
-      />
-      <div style={styles.root}>
-        <div style={styles.decorCircle} />
+    <section
+      aria-labelledby="benefits-section-title"
+      className="font-dm py-16 sm:py-20 lg:py-24 px-5 sm:px-8 border-t border-[#e0e0e0]/60"
+      style={{ backgroundColor: "#f8f9fa" }}
+    >
+      <div className="max-w-[1280px] mx-auto">
+        {/* Split editorial header */}
+        <div className="grid grid-cols-1 md:grid-cols-[1.2fr_0.8fr] gap-6 md:gap-10 items-end mb-10 sm:mb-12">
+          <div>
+            <div className="flex items-center gap-2.5 mb-3">
+              <span aria-hidden="true" className="w-6 h-[2px] rounded-full" style={{ background: "#3B6D11" }} />
+              <p className="text-[13px] font-semibold m-0" style={{ color: "#3B6D11" }}>
+                Why it matters
+              </p>
+            </div>
+            <h2
+              id="benefits-section-title"
+              className="font-serif font-bold text-[clamp(2rem,4vw,3rem)] leading-[1.1] m-0"
+              style={{ color: "#1a1a1a" }}
+            >
+              Every meal saved is a{" "}
+              <span className="italic" style={{ color: "#3B6D11" }}>
+                world changed
+              </span>
+            </h2>
+          </div>
 
-        <p style={styles.eyebrow}>Why it matters</p>
-        <h2 style={styles.sectionTitle}>
-          Every meal saved<br />
-          is a <span style={styles.titleAccent}>world changed</span>
-        </h2>
-        <p style={styles.sectionSub}>
-          Your food donations create ripples of positive impact — for people,
-          for communities, and for the planet we share.
-        </p>
-
-        <div style={styles.grid}>
-          {benefits.map((benefit, index) => (
-            <BenefitCard key={index} benefit={benefit} />
-          ))}
+          <p className="text-[15px] leading-[1.65] m-0 md:text-right md:max-w-sm md:ml-auto" style={{ color: "#666" }}>
+            Your food donations create ripples of positive impact — for people,
+            for communities, and for the planet we share.
+          </p>
         </div>
 
-        {/* <div style={styles.ctaRow}>
-          <button style={styles.ctaPrimary}>Donate food near me →</button>
-          <button style={styles.ctaSecondary}>Learn more</button>
-        </div> */}
+        {/* Asymmetric editorial grid */}
+        <div className="flex flex-col gap-6">
+          <FeaturedBenefitCard benefit={featured} />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {rest.map((benefit) => (
+              <SecondaryBenefitCard key={benefit.title} benefit={benefit} />
+            ))}
+          </div>
+        </div>
       </div>
-    </>
+    </section>
   );
 }
 

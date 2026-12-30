@@ -3,6 +3,7 @@ import QrCode2Icon from "@mui/icons-material/QrCode2";
 import DownloadIcon from "@mui/icons-material/Download";
 import CloseIcon from "@mui/icons-material/Close";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
+import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 
 /**
  * QRModal — displayed to the donor immediately after a donation is created.
@@ -53,7 +54,7 @@ function QRModal({ open, onClose, qrCodeDataUrl, donationId }) {
               {/* Close button */}
               <button
                 onClick={onClose}
-                className="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/15 transition-all duration-150"
+                className="absolute top-4 right-4 w-8 h-8 rounded-lg flex items-center justify-center text-white/70 hover:text-white hover:bg-white/15 transition-[background-color,color] duration-150"
                 aria-label="Close QR modal"
               >
                 <CloseIcon sx={{ fontSize: 18 }} />
@@ -64,13 +65,10 @@ function QRModal({ open, onClose, qrCodeDataUrl, donationId }) {
                 <QrCode2Icon sx={{ fontSize: 30, color: "#fff" }} />
               </div>
 
-              <h2
-                className="text-xl font-black text-white leading-tight"
-                style={{ fontFamily: "'DM Sans', sans-serif" }}
-              >
+              <h2 className="text-xl font-semibold text-white leading-tight font-dm">
                 Your Donation QR Code
               </h2>
-              <p className="text-white/75 text-xs mt-1.5 leading-relaxed max-w-[240px]">
+              <p className="text-white/80 text-xs mt-1.5 leading-relaxed max-w-[240px]">
                 Show this to the NGO when they collect your food donation.
               </p>
             </div>
@@ -79,9 +77,9 @@ function QRModal({ open, onClose, qrCodeDataUrl, donationId }) {
             <div className="px-6 py-5 flex flex-col items-center gap-4 bg-white">
 
               {/* Success badge */}
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200">
-                <CheckCircleOutlineIcon sx={{ fontSize: 14, color: "#059669" }} />
-                <span className="text-xs font-semibold text-emerald-700">Donation Registered!</span>
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200">
+                <CheckCircleOutlineIcon aria-hidden="true" sx={{ fontSize: 14, color: "#059669" }} />
+                <span className="text-xs font-semibold text-emerald-700">Donation Registered</span>
               </div>
 
               {/* QR image */}
@@ -112,9 +110,10 @@ function QRModal({ open, onClose, qrCodeDataUrl, donationId }) {
               )}
 
               {/* Info box */}
-              <div className="w-full rounded-xl bg-slate-50 border border-slate-100 px-4 py-3">
-                <p className="text-xs text-slate-500 leading-relaxed text-center">
-                  🔒 This QR is <strong>unique and one-time use</strong>. The NGO will
+              <div className="w-full rounded-xl bg-slate-50 border border-slate-100 px-4 py-3 flex items-start gap-2.5">
+                <LockOutlinedIcon aria-hidden="true" sx={{ fontSize: 16, color: "#64748b", mt: 0.2, flexShrink: 0 }} />
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  This QR is <strong>unique and one-time use</strong>. The NGO will
                   scan it to confirm the pickup. Once scanned, it cannot be reused.
                 </p>
               </div>
@@ -124,14 +123,14 @@ function QRModal({ open, onClose, qrCodeDataUrl, donationId }) {
                 <button
                   onClick={handleDownload}
                   disabled={!qrCodeDataUrl}
-                  className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold border border-indigo-200 text-indigo-600 bg-indigo-50 hover:bg-indigo-100 transition-all duration-150 disabled:opacity-40"
+                  className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold border border-indigo-200 text-indigo-600 bg-indigo-50 hover:bg-indigo-100 transition-colors duration-150 disabled:opacity-40"
                 >
                   <DownloadIcon sx={{ fontSize: 16 }} />
                   Download
                 </button>
                 <button
                   onClick={onClose}
-                  className="flex-1 flex items-center justify-center py-2.5 rounded-xl text-sm font-semibold text-white transition-all duration-150 hover:brightness-110"
+                  className="flex-1 flex items-center justify-center py-2.5 rounded-xl text-sm font-semibold text-white transition-[filter] duration-150 hover:brightness-110"
                   style={{ background: "linear-gradient(135deg, #3b5bdb, #4f46e5)" }}
                 >
                   Done

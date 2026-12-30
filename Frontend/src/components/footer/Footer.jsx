@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Box from '@mui/joy/Box';
 import Typography from '@mui/joy/Typography';
 import IconButton from '@mui/joy/IconButton';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 const BLUE = '#1565C0';
 const BLUE_LIGHT = '#E3F2FD';
@@ -81,16 +81,15 @@ function SocialButton({ social }) {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       sx={{
-        width: 38,
-        height: 38,
+        width: 40,
+        height: 40,
         borderRadius: '10px',
-        border: '0.5px solid',
-        borderColor: hovered ? BLUE_MID : 'rgba(255,255,255,0.15)',
+        border: '1px solid',
+        borderColor: hovered ? BLUE_MID : 'rgba(255,255,255,0.16)',
         backgroundColor: hovered ? BLUE_LIGHT : 'transparent',
-        color: hovered ? BLUE : 'rgba(255,255,255,0.6)',
-        transition: 'all 0.2s ease',
-        transform: hovered ? 'translateY(-2px)' : 'translateY(0)',
-        '&:hover': { backgroundColor: hovered ? BLUE_LIGHT : 'transparent' },
+        color: hovered ? BLUE : 'rgba(255,255,255,0.72)',
+        transition: 'background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease',
+        '&:hover': { backgroundColor: BLUE_LIGHT, color: BLUE, borderColor: BLUE_MID },
       }}
     >
       {social.icon}
@@ -99,83 +98,68 @@ function SocialButton({ social }) {
 }
 
 function Footer() {
-  const navigate = useNavigate();
-
   return (
     <Box
       component="footer"
       sx={{
         backgroundColor: '#0D2137',
         color: '#fff',
-        pt: 6,
-        pb: 3,
-        px: { xs: 2, md: 6 },
+        pt: { xs: 7, md: 9 },
+        pb: 4,
+        px: { xs: 2.5, sm: 4 },
         position: 'relative',
-        overflow: 'hidden',
       }}
     >
-      {/* Decorative blobs */}
-      <Box sx={{
-        position: 'absolute', top: -80, left: -80,
-        width: 260, height: 260, borderRadius: '50%',
-        background: BLUE, opacity: 0.12, pointerEvents: 'none',
-      }} />
-      <Box sx={{
-        position: 'absolute', bottom: -40, right: -40,
-        width: 180, height: 180, borderRadius: '50%',
-        background: BLUE_MID, opacity: 0.08, pointerEvents: 'none',
-      }} />
-
-      <Box sx={{ maxWidth: 1100, mx: 'auto', position: 'relative', zIndex: 1 }}>
+      <Box sx={{ maxWidth: 1280, mx: 'auto', position: 'relative', zIndex: 1 }}>
 
         {/* Top grid */}
         <Box sx={{
           display: 'grid',
-          gridTemplateColumns: { xs: '1fr', sm: '1.8fr 1fr 1fr 1fr' },
+          gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', lg: '1.8fr 1fr 1fr 1fr' },
           gap: { xs: 4, md: 6 },
           mb: 6,
         }}>
 
           {/* Brand column */}
-          <Box>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, mb: 2 }}>
+          <Box sx={{ gridColumn: { sm: '1 / -1', lg: 'auto' } }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
               <Box sx={{
                 width: 36, height: 36, borderRadius: '10px',
                 background: BLUE_MID,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
+                flexShrink: 0,
               }}>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
                   <path d="M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.46L23 5.05h-5V1h-1.97v4.05h-4.97l.3 2.34c1.71.47 3.31 1.32 4.27 2.26 1.44 1.42 2.43 2.89 2.43 5.29v8.05zM1 21.99V21h15.03v.99c0 .55-.45 1-1.01 1H2.01c-.56 0-1.01-.45-1.01-1zm15.03-7c0-4.5-6.72-5-8.03-5-1.31 0-8.03.5-8.03 5v4h16.06v-4z" />
                 </svg>
               </Box>
               <Box>
                 <Typography sx={{
-                  fontSize: '1.1rem',
-                  fontWeight: 700,
+                  fontSize: '1.125rem',
+                  fontWeight: 600,
                   color: '#fff',
-                  lineHeight: 1,
+                  lineHeight: 1.1,
                   letterSpacing: '-0.01em',
                 }}>
                   MealConnect
                 </Typography>
                 <Typography sx={{
-                  fontSize: '0.6rem',
+                  fontSize: '0.7rem',
                   fontWeight: 400,
-                  color: 'rgba(255,255,255,0.4)',
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
+                  color: 'rgba(255,255,255,0.6)',
+                  mt: 0.25,
                 }}>
-                  Nourishing Communities
+                  Nourishing communities
                 </Typography>
               </Box>
             </Box>
 
             <Typography sx={{
               fontSize: '0.875rem',
-              fontWeight: 300,
-              color: 'rgba(255,255,255,0.5)',
-              lineHeight: 1.7,
-              maxWidth: 280,
+              fontWeight: 400,
+              color: 'rgba(255,255,255,0.68)',
+              lineHeight: 1.65,
+              maxWidth: 320,
               mb: 3,
             }}>
               Connecting surplus food with people who need it most — reducing waste,
@@ -185,10 +169,10 @@ function Footer() {
             {/* Stats strip */}
             <Box sx={{
               display: 'flex',
-              gap: 3,
+              gap: 4,
               mb: 3,
               pb: 3,
-              borderBottom: '0.5px solid rgba(255,255,255,0.1)',
+              borderBottom: '1px solid rgba(255,255,255,0.1)',
             }}>
               {[
                 { val: '200+', label: 'Donations' },
@@ -196,10 +180,10 @@ function Footer() {
                 { val: '5K+', label: 'Meals' },
               ].map((s) => (
                 <Box key={s.label}>
-                  <Typography sx={{ fontSize: '1.1rem', fontWeight: 700, color: '#fff', lineHeight: 1 }}>
+                  <Typography sx={{ fontSize: '1.25rem', fontWeight: 600, color: '#fff', lineHeight: 1.2, fontVariantNumeric: 'tabular-nums' }}>
                     {s.val}
                   </Typography>
-                  <Typography sx={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.4)', fontWeight: 300 }}>
+                  <Typography sx={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.58)', fontWeight: 400, mt: 0.25 }}>
                     {s.label}
                   </Typography>
                 </Box>
@@ -218,24 +202,23 @@ function Footer() {
           {Object.entries(footerLinks).map(([category, links]) => (
             <Box key={category}>
               <Typography sx={{
-                fontSize: '0.7rem',
+                fontSize: '0.8rem',
                 fontWeight: 600,
-                letterSpacing: '0.15em',
-                textTransform: 'uppercase',
                 color: BLUE_LIGHT,
                 mb: 2,
               }}>
                 {category}
               </Typography>
-              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.25 }}>
+              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
                 {links.map((link) => (
                   <Typography
                     key={link.label}
                     sx={{
                       fontSize: '0.875rem',
-                      fontWeight: 300,
-                      color: 'rgba(255,255,255,0.55)',
+                      fontWeight: 400,
+                      color: 'rgba(255,255,255,0.65)',
                       display: 'block',
+                      lineHeight: 1.4,
                     }}
                   >
                     {link.label}
@@ -248,7 +231,7 @@ function Footer() {
 
         {/* Bottom bar */}
         <Box sx={{
-          borderTop: '0.5px solid rgba(255,255,255,0.1)',
+          borderTop: '1px solid rgba(255,255,255,0.1)',
           pt: 3,
           display: 'flex',
           justifyContent: 'space-between',
@@ -258,29 +241,25 @@ function Footer() {
         }}>
           <Typography sx={{
             fontSize: '0.8rem',
-            fontWeight: 300,
-            color: 'rgba(255,255,255,0.3)',
+            fontWeight: 400,
+            color: 'rgba(255,255,255,0.55)',
           }}>
             © {new Date().getFullYear()} MealConnect. All rights reserved.
           </Typography>
 
-          {/* ✅ Only these 4 items navigate */}
-          <Box sx={{ display: 'flex', gap: 3, flexWrap: 'wrap' }}>
+          {/* Semantic navigation links */}
+          <Box component="nav" aria-label="Footer navigation" sx={{ display: 'flex', gap: 3, flexWrap: 'wrap' }}>
             {navItems.map((item) => (
-              <Typography
+              <Link
                 key={item.label}
-                onClick={() => navigate(item.path)}
-                sx={{
-                  fontSize: '0.875rem',
-                  fontWeight: 300,
-                  color: 'rgba(255,255,255,0.55)',
-                  cursor: 'pointer',
-                  transition: 'color 0.2s ease',
-                  '&:hover': { color: '#fff' },
-                }}
+                to={item.path}
+                className="text-sm font-normal no-underline transition-colors duration-150 rounded"
+                style={{ color: 'rgba(255,255,255,0.72)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.color = '#fff'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(255,255,255,0.72)'; }}
               >
                 {item.label}
-              </Typography>
+              </Link>
             ))}
           </Box>
         </Box>

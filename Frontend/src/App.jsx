@@ -5,6 +5,7 @@ import Contactus from "./components/form/Contactus";
 import Dashboard from "./pages/Dashboard";
 import Homepage from "./pages/Homepage";
 import { Route, Routes } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
 import Navbar from "./components/nav/Navbar";
 import About from "./pages/AboutPage";
 import Login from "./components/auth/Login";
@@ -33,10 +34,20 @@ function App() {
   const { loading, user } = useAuth();
 
   if (loading) {
-    return <div>Loading...</div>; // Or your loading component
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-slate-50">
+        <div
+          className="w-9 h-9 rounded-full border-3 border-blue-200 border-t-blue-600 animate-spin"
+          role="status"
+          aria-label="Loading MealConnect"
+        />
+        <p className="text-sm font-medium text-slate-500">Loading MealConnect…</p>
+      </div>
+    );
   }
 
   return (
+    <MotionConfig reducedMotion="user">
     <div
       className="app-container"
       style={{
@@ -91,6 +102,7 @@ function App() {
       </main>
       <Footer />
     </div>
+    </MotionConfig>
   );
 }
 

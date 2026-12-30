@@ -46,18 +46,16 @@ const getChipProps = (status) =>
 /* ── Section header ── */
 function SectionHeader({ icon, title, count }) {
   return (
-    <div className="flex items-center justify-between mb-5">
+    <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
       <div className="flex items-center gap-3">
         <div
+          aria-hidden="true"
           className="w-8 h-8 rounded-lg flex items-center justify-center"
           style={{ background: "linear-gradient(135deg, #3b82f6, #1d4ed8)" }}
         >
-          <span className="text-white">{icon}</span>
+          <span className="text-white flex items-center">{icon}</span>
         </div>
-        <h2
-          className="text-lg font-black text-slate-800"
-          style={{ fontFamily: "'Playfair Display', serif" }}
-        >
+        <h2 className="text-lg sm:text-xl font-bold text-slate-800 font-serif">
           {title}
         </h2>
       </div>
@@ -66,7 +64,7 @@ function SectionHeader({ icon, title, count }) {
           size="sm"
           variant="soft"
           color="primary"
-          sx={{ fontSize: "0.65rem", fontWeight: 700 }}
+          sx={{ fontSize: "0.75rem", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}
         >
           {count} {count === 1 ? "entry" : "entries"}
         </Chip>
@@ -79,13 +77,10 @@ function SectionHeader({ icon, title, count }) {
 function EmptyState({ message }) {
   return (
     <div className="flex flex-col items-center justify-center py-16 gap-3">
-      <div className="w-12 h-12 rounded-2xl bg-slate-50 flex items-center justify-center">
+      <div aria-hidden="true" className="w-12 h-12 rounded-2xl bg-slate-50 flex items-center justify-center">
         <InboxIcon sx={{ color: "#94a3b8", fontSize: 24 }} />
       </div>
-      <p
-        className="text-slate-400 text-sm"
-        style={{ fontFamily: "'Sora', sans-serif" }}
-      >
+      <p className="text-slate-500 text-sm">
         {message}
       </p>
     </div>
@@ -99,9 +94,10 @@ function DonationTable({ donations, showActions, onCancel, onViewQR }) {
   return (
     <Sheet
       variant="outlined"
+      className="mc-scroll"
       sx={{
         borderRadius: "14px",
-        overflow: "hidden",
+        overflowX: "auto",
         border: "1px solid #e2e8f0",
       }}
     >
@@ -109,14 +105,14 @@ function DonationTable({ donations, showActions, onCancel, onViewQR }) {
         stickyHeader
         hoverRow
         sx={{
+          minWidth: 680,
           "& thead th": {
-            fontSize: "0.7rem",
-            fontWeight: 700,
-            textTransform: "uppercase",
-            letterSpacing: "0.08em",
-            color: "#94a3b8",
+            fontSize: "0.75rem",
+            fontWeight: 600,
+            color: "#64748b",
             background: "#f8fafc",
             py: 1.5,
+            whiteSpace: "nowrap",
           },
           "& tbody td": { fontSize: "0.85rem", color: "#334155", py: 1.5 },
           "& tbody tr:hover td": { background: "#f8fafc" },
@@ -131,7 +127,7 @@ function DonationTable({ donations, showActions, onCancel, onViewQR }) {
             <th>Count</th>
             <th>Status</th>
             <th style={{ width: 120 }}>QR Code</th>
-            {showActions && <th style={{ width: 96 }}>Action</th>}
+            {showActions && <th style={{ width: 104 }}>Action</th>}
           </tr>
         </thead>
         <tbody>
@@ -140,20 +136,17 @@ function DonationTable({ donations, showActions, onCancel, onViewQR }) {
             return (
               <tr key={donation._id}>
                 <td>
-                  <span className="text-slate-400 font-medium text-xs">
+                  <span className="text-slate-400 font-medium text-xs tabular-nums">
                     {i + 1}
                   </span>
                 </td>
                 <td>
-                  <span
-                    className="font-semibold text-slate-700"
-                    style={{ fontFamily: "'Sora', sans-serif" }}
-                  >
+                  <span className="font-semibold text-slate-700">
                     {donation.name}
                   </span>
                 </td>
-                <td className="text-slate-500">{donation.phone}</td>
-                <td className="text-slate-500">
+                <td className="text-slate-500 tabular-nums">{donation.phone}</td>
+                <td className="text-slate-500 whitespace-nowrap tabular-nums">
                   {new Date(donation.date).toLocaleDateString("en-IN", {
                     day: "2-digit",
                     month: "short",
@@ -161,7 +154,7 @@ function DonationTable({ donations, showActions, onCancel, onViewQR }) {
                   })}
                 </td>
                 <td>
-                  <span className="font-semibold text-slate-700">
+                  <span className="font-semibold text-slate-700 tabular-nums">
                     {donation.totalCount}
                   </span>
                 </td>
@@ -172,10 +165,11 @@ function DonationTable({ donations, showActions, onCancel, onViewQR }) {
                     size="sm"
                     startDecorator={
                       <span
+                        aria-hidden="true"
                         className={`w-1.5 h-1.5 rounded-full ${chip.dot}`}
                       />
                     }
-                    sx={{ fontSize: "0.7rem", fontWeight: 600 }}
+                    sx={{ fontSize: "0.75rem", fontWeight: 600 }}
                   >
                     {donation.status}
                   </Chip>
@@ -189,13 +183,14 @@ function DonationTable({ donations, showActions, onCancel, onViewQR }) {
                       size="sm"
                       variant="soft"
                       color="primary"
-                      startDecorator={<QrCode2Icon sx={{ fontSize: 14 }} />}
+                      startDecorator={<QrCode2Icon aria-hidden="true" sx={{ fontSize: 14 }} />}
                       onClick={() => onViewQR && onViewQR(donation)}
                       sx={{
-                        borderRadius: "100px",
-                        fontSize: "0.72rem",
+                        borderRadius: "8px",
+                        fontSize: "0.75rem",
                         fontWeight: 600,
                         px: 1.5,
+                        whiteSpace: "nowrap",
                       }}
                     >
                       View QR
@@ -211,11 +206,11 @@ function DonationTable({ donations, showActions, onCancel, onViewQR }) {
                         size="sm"
                         variant="soft"
                         color="danger"
-                        startDecorator={<CancelIcon sx={{ fontSize: 14 }} />}
+                        startDecorator={<CancelIcon aria-hidden="true" sx={{ fontSize: 14 }} />}
                         onClick={() => onCancel(donation)}
                         sx={{
-                          borderRadius: "100px",
-                          fontSize: "0.72rem",
+                          borderRadius: "8px",
+                          fontSize: "0.75rem",
                           fontWeight: 600,
                           px: 1.5,
                         }}
@@ -405,10 +400,7 @@ function Dashboard() {
       <div className="min-h-screen flex items-center justify-center bg-slate-50">
         <div className="flex flex-col items-center gap-4">
           <CircularProgress color="primary" size="lg" />
-          <p
-            className="text-sm text-slate-400 animate-pulse"
-            style={{ fontFamily: "'Sora', sans-serif" }}
-          >
+          <p className="text-sm text-slate-500">
             Loading your dashboard…
           </p>
         </div>
@@ -419,15 +411,12 @@ function Dashboard() {
   /* ── Global error ── */
   if (error) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50">
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-red-50 flex items-center justify-center">
+          <div aria-hidden="true" className="w-14 h-14 rounded-2xl bg-red-50 flex items-center justify-center">
             <ErrorOutlineIcon sx={{ color: "#ef4444", fontSize: 28 }} />
           </div>
-          <p
-            className="text-red-400 text-sm font-medium"
-            style={{ fontFamily: "'Sora', sans-serif" }}
-          >
+          <p className="text-red-500 text-sm font-medium text-center">
             {error}
           </p>
           <Button
@@ -435,6 +424,7 @@ function Dashboard() {
             variant="soft"
             color="primary"
             onClick={() => window.location.reload()}
+            sx={{ borderRadius: "8px" }}
           >
             Retry
           </Button>
@@ -443,12 +433,18 @@ function Dashboard() {
     );
   }
 
+  /* ── Active tab meta for top header ── */
+  const tabMeta = {
+    profile: { title: "Profile", subtitle: "Manage your personal details and food source info" },
+    donations: { title: "Donation Requests", subtitle: "Review and respond to incoming donation requests" },
+    analytics: { title: "Analytics", subtitle: "Track your meal contributions and environmental impact" },
+    inaction: { title: "In Action", subtitle: "Active donations currently awaiting pickup" },
+    history: { title: "Donation History", subtitle: "Completed and past food donations" },
+  };
+  const currentMeta = tabMeta[activeTab] || tabMeta.profile;
+
   return (
     <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Sora:wght@300;400;500;600&display=swap');
-      `}</style>
-
       {/* QR re-view modal */}
       <QRModal
         open={qrView.open}
@@ -457,31 +453,47 @@ function Dashboard() {
         onClose={() => setQrView({ open: false, url: "", id: "" })}
       />
 
-      <div className="flex min-h-screen bg-slate-50">
-        {/* ── Sidebar ── */}
-        <motion.div
-          initial={{ opacity: 0, x: -24 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="flex-shrink-0"
-        >
+      <div className="flex flex-col md:flex-row min-h-screen bg-slate-50">
+        {/* ── Sidebar / Mobile tab bar ── */}
+        <div className="flex-shrink-0">
           <Sidebardashboard
             activeTab={activeTab}
             onTabChange={setActiveTab}
             showDonationsTab={isVerifiedNGO}
           />
-        </motion.div>
+        </div>
 
         {/* ── Main content ── */}
-        <main className="flex-1 overflow-y-auto min-h-screen">
+        <main className="flex-1 min-w-0 flex flex-col overflow-y-auto">
+          {/* Clean SaaS dashboard top header bar */}
+          <header className="bg-white border-b border-slate-200/80 px-5 sm:px-8 py-4 flex items-center justify-between gap-4">
+            <div className="min-w-0">
+              <h1 className="text-lg sm:text-xl font-bold text-slate-800 font-serif leading-tight truncate">
+                {currentMeta.title}
+              </h1>
+              <p className="text-xs sm:text-[13px] text-slate-500 mt-0.5 truncate">
+                {currentMeta.subtitle}
+              </p>
+            </div>
+            <div className="hidden sm:flex items-center gap-3 flex-shrink-0">
+              <span className="text-xs font-medium text-slate-500 tabular-nums">
+                {activeDonations.length} active
+              </span>
+              <span aria-hidden="true" className="w-px h-4 bg-slate-200" />
+              <span className="text-xs font-medium text-slate-500 tabular-nums">
+                {donations.length} total
+              </span>
+            </div>
+          </header>
+
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="h-full"
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="flex-1"
             >
               {renderContent()}
             </motion.div>
@@ -495,36 +507,26 @@ function Dashboard() {
         >
           <ModalDialog
             sx={{
-              borderRadius: "20px",
+              borderRadius: "18px",
               p: 0,
               overflow: "hidden",
               maxWidth: 380,
               border: "1px solid",
               borderColor: "danger.100",
-              boxShadow: "0 20px 60px rgba(239,68,68,0.12)",
+              boxShadow: "0 20px 56px rgba(239,68,68,0.12)",
             }}
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.25 }}
-            >
+            <div>
               {/* Modal header */}
               <div className="flex items-center gap-3 px-6 py-4 border-b border-red-50 bg-red-50/60">
-                <div className="w-9 h-9 rounded-xl bg-red-100 flex items-center justify-center">
+                <div aria-hidden="true" className="w-9 h-9 rounded-xl bg-red-100 flex items-center justify-center">
                   <CancelIcon sx={{ color: "#ef4444", fontSize: 20 }} />
                 </div>
                 <div>
-                  <p
-                    className="text-sm font-bold text-slate-800"
-                    style={{ fontFamily: "'Sora', sans-serif" }}
-                  >
+                  <p className="text-sm font-semibold text-slate-800">
                     Cancel Donation
                   </p>
-                  <p
-                    className="text-xs text-slate-400"
-                    style={{ fontFamily: "'Sora', sans-serif" }}
-                  >
+                  <p className="text-xs text-slate-500">
                     This action cannot be undone
                   </p>
                 </div>
@@ -532,10 +534,7 @@ function Dashboard() {
 
               {/* Modal body */}
               <div className="px-6 py-5">
-                <p
-                  className="text-sm text-slate-600 leading-relaxed mb-1"
-                  style={{ fontFamily: "'Sora', sans-serif" }}
-                >
+                <p className="text-sm text-slate-600 leading-relaxed mb-1">
                   Are you sure you want to cancel the donation by{" "}
                   <span className="font-semibold text-slate-800">
                     {donationToCancel?.name}
@@ -543,10 +542,7 @@ function Dashboard() {
                   ?
                 </p>
                 {donationToCancel && (
-                  <div
-                    className="mt-3 px-3 py-2 bg-slate-50 rounded-xl border border-slate-100 text-xs text-slate-500"
-                    style={{ fontFamily: "'Sora', sans-serif" }}
-                  >
+                  <div className="mt-3 px-3 py-2 bg-slate-50 rounded-xl border border-slate-100 text-xs text-slate-500 tabular-nums">
                     <span className="font-medium">Count:</span>{" "}
                     {donationToCancel.totalCount} &nbsp;·&nbsp;
                     <span className="font-medium">Date:</span>{" "}
@@ -569,10 +565,7 @@ function Dashboard() {
                   color="neutral"
                   onClick={() => setCancelModalOpen(false)}
                   disabled={cancelling}
-                  sx={{
-                    borderRadius: "100px",
-                    fontFamily: "'Sora', sans-serif",
-                  }}
+                  sx={{ borderRadius: "10px" }}
                 >
                   Keep it
                 </Button>
@@ -581,20 +574,15 @@ function Dashboard() {
                   color="danger"
                   loading={cancelling}
                   startDecorator={
-                    !cancelling && <CancelIcon sx={{ fontSize: 16 }} />
+                    !cancelling && <CancelIcon aria-hidden="true" sx={{ fontSize: 16 }} />
                   }
                   onClick={handleCancel}
-                  sx={{
-                    borderRadius: "100px",
-                    fontWeight: 700,
-                    px: 2.5,
-                    fontFamily: "'Sora', sans-serif",
-                  }}
+                  sx={{ borderRadius: "10px", fontWeight: 600, px: 2.5 }}
                 >
                   Yes, Cancel
                 </Button>
               </div>
-            </motion.div>
+            </div>
           </ModalDialog>
         </Modal>
       </div>

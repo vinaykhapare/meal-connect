@@ -161,9 +161,9 @@ const AdminDashboard = () => {
                 </div>
               </div>
 
-              {/* Live badge */}
-              <div className="ml-auto hidden sm:flex items-center gap-1.5 bg-red-50 border border-red-100 rounded-full px-3 py-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+              {/* Admin access badge */}
+              <div className="ml-auto hidden sm:flex items-center gap-1.5 bg-red-50 border border-red-100 rounded-lg px-3 py-1">
+                <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-red-500" />
                 <span className="text-xs text-red-600 font-medium">Admin Access</span>
               </div>
             </div>
@@ -233,11 +233,14 @@ const AdminDashboard = () => {
               <div className="h-1.5 w-full bg-gradient-to-r from-red-500 via-rose-500 to-orange-400" />
 
               {/* Tab bar */}
-              <Box sx={{ borderBottom: "1px solid #f1f5f9", px: 3, pt: 1, background: "#fafafa" }}>
+              <Box sx={{ borderBottom: "1px solid #f1f5f9", px: { xs: 1, sm: 3 }, pt: 1, background: "#fafafa" }}>
                 <Tabs
                   value={tabIndex}
                   onChange={(_, val) => setTabIndex(val)}
                   aria-label="Admin dashboard tabs"
+                  variant="scrollable"
+                  scrollButtons="auto"
+                  allowScrollButtonsMobile
                   TabIndicatorProps={{
                     style: {
                       background: "linear-gradient(90deg, #dc2626, #b91c1c)",
@@ -316,26 +319,26 @@ const AdminDashboard = () => {
                       </div>
                     ) : (
                       <TableContainer
+                        className="mc-scroll"
                         sx={{
                           borderRadius: "14px",
                           border: "1px solid #f1f5f9",
-                          overflow: "hidden",
+                          overflowX: "auto",
                         }}
                       >
-                        <Table size="small" aria-label="Pending NGO verification requests">
+                        <Table size="small" aria-label="Pending NGO verification requests" sx={{ minWidth: 720 }}>
                           <TableHead>
                             <TableRow sx={{ background: "#f8fafc" }}>
                               {["NGO Name", "Darpan ID", "Location", "Contact Person", "Status", "Actions"].map((h) => (
                                 <TableCell
                                   key={h}
                                   sx={{
-                                    fontWeight: 700,
+                                    fontWeight: 600,
                                     fontSize: "0.75rem",
                                     color: "#64748b",
-                                    textTransform: "uppercase",
-                                    letterSpacing: "0.05em",
                                     borderBottom: "1px solid #f1f5f9",
                                     py: 1.5,
+                                    whiteSpace: "nowrap",
                                     ...(h === "Actions" ? { textAlign: "center" } : {}),
                                   }}
                                 >

@@ -30,17 +30,15 @@ import StoreIcon from '@mui/icons-material/Store';
 function InfoRow({ icon, label, value }) {
   return (
     <div className="flex items-start gap-3 py-3 border-b border-slate-100 last:border-0">
-      <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0 mt-0.5">
-        <span className="text-blue-500">{icon}</span>
+      <div aria-hidden="true" className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0 mt-0.5">
+        <span className="text-blue-500 flex items-center">{icon}</span>
       </div>
       <div>
-        <p className="text-[10px] uppercase tracking-widest text-slate-400 font-semibold mb-0.5"
-          style={{ fontFamily: "'Sora', sans-serif" }}>
+        <p className="text-xs text-slate-400 font-medium mb-0.5">
           {label}
         </p>
-        <p className="text-sm font-medium text-slate-700"
-          style={{ fontFamily: "'Sora', sans-serif" }}>
-          {value || <span className="text-slate-300 italic font-normal">Not set</span>}
+        <p className="text-sm font-medium text-slate-700">
+          {value || <span className="text-slate-300 font-normal">Not set</span>}
         </p>
       </div>
     </div>
@@ -150,7 +148,7 @@ function Profile() {
       const updateData = { ...formData, foodSource: isFoodSource ? formData.foodSource : null };
       const response = await updateProfile(updateData);
       if (response.success) {
-        setSuccess('Profile updated successfully!');
+        setSuccess('Profile updated successfully');
         setIsEditing(false);
       } else {
         setError(response.message || 'Failed to update profile');
@@ -172,9 +170,8 @@ function Profile() {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-12 h-12 rounded-full border-4 border-blue-200 border-t-blue-600 animate-spin" />
-          <p className="text-sm text-slate-400 animate-pulse"
-            style={{ fontFamily: "'Sora', sans-serif" }}>
+          <div className="w-10 h-10 rounded-full border-4 border-blue-200 border-t-blue-600 animate-spin" role="status" aria-label="Loading profile" />
+          <p className="text-sm text-slate-500">
             Loading profile…
           </p>
         </div>
@@ -183,34 +180,24 @@ function Profile() {
   }
 
   return (
-    <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Sora:wght@300;400;500;600&display=swap');
-      `}</style>
-
-      <div className="relative min-h-screen bg-slate-50 py-12 px-4 md:px-8 overflow-hidden">
-
-        {/* Blobs */}
-        <div className="pointer-events-none fixed inset-0 z-0">
-          <div className="absolute -top-32 -right-32 w-[480px] h-[480px] rounded-full bg-blue-100/50 blur-[110px]" />
-          <div className="absolute bottom-0 -left-20 w-80 h-80 rounded-full bg-blue-50/60 blur-[90px]" />
-        </div>
+      <div className="relative min-h-screen bg-slate-50 py-8 md:py-10 px-4 sm:px-8">
 
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           className="relative z-10 max-w-2xl mx-auto flex flex-col gap-6"
         >
 
           {/* ── Profile hero card ── */}
-          <div className="rounded-3xl shadow-lg border border-blue-100 overflow-visible relative">
+          <div className="rounded-2xl shadow-md border border-blue-100 overflow-visible relative">
             {/* Banner */}
             <div
-              className="h-28 relative rounded-t-3xl overflow-hidden"
+              className="h-28 relative rounded-t-2xl overflow-hidden"
               style={{ background: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)' }}
             >
               <div
+                aria-hidden="true"
                 className="absolute inset-0 opacity-10"
                 style={{
                   backgroundImage: 'radial-gradient(circle, #fff 1px, transparent 1px)',
@@ -220,11 +207,12 @@ function Profile() {
             </div>
 
             {/* Avatar + name row */}
-            <div className="bg-white px-6 pb-6 pt-12 rounded-b-3xl">
+            <div className="bg-white px-6 pb-6 pt-12 rounded-b-2xl">
               {/* Avatar - absolutely positioned to straddle the banner */}
               <div
-                className="absolute left-6 w-20 h-20 rounded-2xl border-4 border-white shadow-md flex items-center justify-center text-2xl font-black text-white z-10"
-                style={{ top: 'calc(7rem - 2.5rem)', background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)', fontFamily: "'Playfair Display', serif" }}
+                aria-hidden="true"
+                className="absolute left-6 w-20 h-20 rounded-2xl border-4 border-white shadow-md flex items-center justify-center text-2xl font-bold text-white z-10 font-serif"
+                style={{ top: 'calc(7rem - 2.5rem)', background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)' }}
               >
                 {initials}
               </div>
@@ -235,39 +223,34 @@ function Profile() {
                 {!isEditing ? (
                   <Button
                     size="sm"
-                    startDecorator={<EditIcon sx={{ fontSize: 15 }} />}
+                    startDecorator={<EditIcon aria-hidden="true" sx={{ fontSize: 15 }} />}
                     onClick={() => { setIsEditing(true); setSuccess(''); setError(''); }}
                     sx={{
-                      borderRadius: '100px', fontWeight: 600, px: 2.5,
+                      borderRadius: '10px', fontWeight: 600, px: 2.5,
                       background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)',
-                      boxShadow: '0 3px 14px rgba(37,99,235,0.28)',
-                      '&:hover': { filter: 'brightness(1.08)', transform: 'translateY(-1px)' },
-                      transition: 'all 0.18s',
-                      fontFamily: "'Sora', sans-serif",
+                      boxShadow: '0 3px 12px rgba(37,99,235,0.24)',
+                      '&:hover': { filter: 'brightness(1.06)' },
+                      transition: 'filter 0.16s ease',
                     }}
                   >
                     Edit Profile
                   </Button>
                 ) : (
                   <Chip variant="soft" color="primary" size="sm"
-                    sx={{ fontSize: '0.65rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                    sx={{ fontSize: '0.75rem', fontWeight: 600 }}>
                     Editing
                   </Chip>
                 )}
-              </div>  {/* end flex justify-between */}
+              </div>
 
-              <h2
-                className="text-2xl font-black text-slate-800 leading-tight"
-                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-              >
+              <h2 className="text-2xl font-bold text-slate-800 leading-tight font-serif">
                 {profile?.name || 'Your Name'}
               </h2>
-              <p className="text-sm text-slate-400 mt-0.5"
-                style={{ fontFamily: "'Sora', sans-serif" }}>
+              <p className="text-sm text-slate-500 mt-1">
                 {profile?.email}
                 {profile?.foodSource && (
                   <span className="ml-2 inline-flex items-center gap-1 text-blue-500 font-medium">
-                    · <RestaurantIcon sx={{ fontSize: 13 }} /> Food Source
+                    · <RestaurantIcon aria-hidden="true" sx={{ fontSize: 13 }} /> Food Source
                   </span>
                 )}
               </p>
@@ -419,22 +402,21 @@ function Profile() {
                     <Button
                       variant="plain" color="neutral"
                       onClick={() => { setIsEditing(false); setError(''); setSuccess(''); }}
-                      startDecorator={<CloseIcon sx={{ fontSize: 16 }} />}
-                      sx={{ borderRadius: '100px', fontFamily: "'Sora', sans-serif" }}
+                      startDecorator={<CloseIcon aria-hidden="true" sx={{ fontSize: 16 }} />}
+                      sx={{ borderRadius: '10px' }}
                     >
                       Cancel
                     </Button>
                     <Button
                       type="submit"
                       loading={saving}
-                      startDecorator={!saving && <SaveIcon sx={{ fontSize: 16 }} />}
+                      startDecorator={!saving && <SaveIcon aria-hidden="true" sx={{ fontSize: 16 }} />}
                       sx={{
-                        borderRadius: '100px', fontWeight: 700, px: 3,
+                        borderRadius: '10px', fontWeight: 600, px: 3,
                         background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)',
-                        boxShadow: '0 4px 16px rgba(37,99,235,0.30)',
-                        '&:hover': { filter: 'brightness(1.08)', transform: 'translateY(-1px)', boxShadow: '0 8px 24px rgba(37,99,235,0.40)' },
-                        transition: 'all 0.18s',
-                        fontFamily: "'Sora', sans-serif",
+                        boxShadow: '0 4px 14px rgba(37,99,235,0.26)',
+                        '&:hover': { filter: 'brightness(1.06)', boxShadow: '0 6px 20px rgba(37,99,235,0.34)' },
+                        transition: 'filter 0.16s ease, box-shadow 0.16s ease',
                       }}
                     >
                       {saving ? 'Saving…' : 'Save Changes'}
@@ -447,7 +429,6 @@ function Profile() {
 
         </motion.div>
       </div>
-    </>
   );
 }
 

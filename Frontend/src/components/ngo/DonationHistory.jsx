@@ -63,28 +63,17 @@ export default function DonationHistory() {
   const [donations, setDonations] = useState([]);
   const [loading, setLoading]     = useState(true);
   const [error, setError]         = useState("");
-  const [debugInfo, setDebugInfo] = useState("");
 
   useEffect(() => {
     const fetchHistory = async () => {
       try {
         const token = getToken();
-        console.log("Token exists:", !!token);
-        console.log("Fetching:", `${API}/donation-history`);
-
         const res = await fetch(`${API}/donation-history`, {
           headers: { Authorization: `Bearer ${token}` },
         });
-
-        console.log("HTTP Status:", res.status);
         const data = await res.json();
-        console.log("Response data:", JSON.stringify(data, null, 2));
-
-        setDebugInfo(`Status: ${res.status} | Success: ${data.success} | Count: ${data.data?.length ?? "N/A"}`);
-
         if (data.success) {
           const history = (data.data || []).filter(d => d.status !== "Pending");
-          console.log("Filtered history count:", history.length);
           setDonations(history);
         } else {
           setError(data.message || "Failed to load donation history");
@@ -116,13 +105,6 @@ export default function DonationHistory() {
           </Typography>
         </div>
       </div>
-
-      {/* ── Debug banner (visible on screen, remove after fixing) ── */}
-      {debugInfo && (
-        <div className="mb-4 px-4 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-mono text-slate-600">
-          🔍 Debug: {debugInfo}
-        </div>
-      )}
 
       {/* ── Error ── */}
       <AnimatePresence>
@@ -182,14 +164,13 @@ export default function DonationHistory() {
               bg="#fee2e2" color="#991b1b" border="#fecaca" icon={CancelOutlinedIcon} />
           </div>
 
-          <TableContainer sx={{ borderRadius: "14px", border: "1px solid #f1f5f9", overflow: "hidden", boxShadow: "0 2px 12px rgba(59,91,219,0.05)" }}>
-            <Table size="small" aria-label="Donation history table">
+          <TableContainer className="mc-scroll" sx={{ borderRadius: "14px", border: "1px solid #f1f5f9", overflowX: "auto", boxShadow: "0 2px 12px rgba(59,91,219,0.05)" }}>
+            <Table size="small" aria-label="Donation history table" sx={{ minWidth: 760 }}>
               <TableHead>
                 <TableRow sx={{ background: "#f8fafc" }}>
                   {["Donor Name", "Food Type", "Quantity", "Address", "Phone", "Date", "Expiry", "Status"].map((h) => (
                     <TableCell key={h} sx={{
-                      fontWeight: 700, fontSize: "0.72rem", color: "#64748b",
-                      textTransform: "uppercase", letterSpacing: "0.05em",
+                      fontWeight: 600, fontSize: "0.75rem", color: "#64748b",
                       borderBottom: "1px solid #f1f5f9", py: 1.5, whiteSpace: "nowrap",
                     }}>{h}</TableCell>
                   ))}

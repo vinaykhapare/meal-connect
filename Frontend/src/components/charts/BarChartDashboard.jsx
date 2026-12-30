@@ -24,50 +24,44 @@ const valueFormatter = (value) => `${value} servings`;
 function StatCard({ title, value, subtitle, trend, icon, color, index }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.1, duration: 0.45 }}
-      whileHover={{ y: -4, transition: { duration: 0.2 } }}
-      className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg
-        hover:border-blue-100 transition-shadow duration-300 overflow-hidden"
+      transition={{ delay: index * 0.06, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md
+        hover:border-blue-100 transition-[box-shadow,border-color] duration-200 overflow-hidden"
     >
       {/* Top accent */}
       <div className="h-1 w-full" style={{ background: color }} />
 
       <div className="px-5 py-5 flex flex-col gap-3">
         {/* Icon + value row */}
-        <div className="flex items-start justify-between">
+        <div className="flex items-start justify-between gap-2">
           <div
-            className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+            aria-hidden="true"
+            className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
             style={{ background: `${color}18` }}
           >
             <span style={{ color }}>{icon}</span>
           </div>
-          <p
-            className="text-3xl font-black text-slate-800 leading-none text-right"
-            style={{ fontFamily: "'Playfair Display', serif" }}
-          >
+          <p className="text-3xl font-bold text-slate-800 leading-none text-right font-serif tabular-nums">
             {value}
           </p>
         </div>
 
         {/* Labels */}
         <div>
-          <p className="text-sm font-semibold text-slate-700 mb-0.5"
-            style={{ fontFamily: "'Sora', sans-serif" }}>
+          <p className="text-sm font-semibold text-slate-700 mb-0.5">
             {title}
           </p>
-          <p className="text-xs text-slate-400 leading-snug"
-            style={{ fontFamily: "'Sora', sans-serif" }}>
+          <p className="text-xs text-slate-500 leading-snug">
             {subtitle}
           </p>
         </div>
 
         {/* Trend chip */}
         <div className="flex items-center gap-1.5">
-          <TrendingUpIcon sx={{ fontSize: 13, color: '#22c55e' }} />
-          <span className="text-[10px] font-semibold text-green-500 uppercase tracking-wide"
-            style={{ fontFamily: "'Sora', sans-serif" }}>
+          <TrendingUpIcon aria-hidden="true" sx={{ fontSize: 14, color: '#22c55e' }} />
+          <span className="text-xs font-medium text-green-500">
             {trend}
           </span>
         </div>
@@ -160,8 +154,7 @@ function BarChartDashboard() {
     return (
       <div className="flex flex-col items-center justify-center h-64 gap-4">
         <CircularProgress color="primary" size="lg" />
-        <p className="text-sm text-slate-400 animate-pulse"
-          style={{ fontFamily: "'Sora', sans-serif" }}>
+        <p className="text-sm text-slate-500">
           Loading analytics…
         </p>
       </div>
@@ -191,41 +184,27 @@ function BarChartDashboard() {
   }
 
   return (
-    <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Sora:wght@300;400;500;600&display=swap');
-      `}</style>
-
       <div className="flex flex-col gap-6 p-6 max-md:p-4">
 
         {/* ── Page header ── */}
-        <motion.div
-          initial={{ opacity: 0, y: -16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-          className="flex items-center justify-between flex-wrap gap-3"
-        >
+        <div className="flex items-center justify-between flex-wrap gap-3">
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-3">
-              <h2
-                className="text-2xl font-black text-slate-800 leading-tight"
-                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-              >
+              <h2 className="text-2xl font-bold text-slate-800 leading-tight font-serif">
                 Analytics
               </h2>
               <Chip
                 variant="soft" color="primary" size="sm"
-                sx={{ fontSize: '0.6rem', letterSpacing: '0.12em', textTransform: 'uppercase' }}
+                sx={{ fontSize: '0.75rem', fontWeight: 600 }}
               >
                 Live
               </Chip>
             </div>
-            <p className="text-xs text-slate-400"
-              style={{ fontFamily: "'Sora', sans-serif" }}>
+            <p className="text-sm text-slate-500">
               Your donation impact at a glance
             </p>
           </div>
-        </motion.div>
+        </div>
 
         {/* ── Stats grid ── */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -236,25 +215,23 @@ function BarChartDashboard() {
 
         {/* ── Chart card ── */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35, duration: 0.5 }}
+          transition={{ delay: 0.15, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden"
         >
           {/* Chart header */}
           <div className="flex items-center justify-between flex-wrap gap-3 px-6 py-4 border-b border-slate-100">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center"
+              <div aria-hidden="true" className="w-8 h-8 rounded-lg flex items-center justify-center"
                 style={{ background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)' }}>
                 <BarChartIcon sx={{ color: 'white', fontSize: 17 }} />
               </div>
               <div>
-                <p className="text-sm font-bold text-slate-700"
-                  style={{ fontFamily: "'Sora', sans-serif" }}>
+                <p className="text-sm font-semibold text-slate-700">
                   Food Distribution Trends
                 </p>
-                <p className="text-[10px] text-slate-400 uppercase tracking-wider"
-                  style={{ fontFamily: "'Sora', sans-serif" }}>
+                <p className="text-xs text-slate-400">
                   Received vs Distributed
                 </p>
               </div>
@@ -266,10 +243,10 @@ function BarChartDashboard() {
               onChange={(_, value) => setTimeFilter(value)}
               size="sm"
               sx={{
-                borderRadius: '100px',
-                fontSize: '0.78rem',
+                borderRadius: '10px',
+                fontSize: '0.8rem',
                 fontWeight: 600,
-                minWidth: 110,
+                minWidth: 112,
                 '--Select-focusedThickness': '2px',
               }}
             >
@@ -334,7 +311,6 @@ function BarChartDashboard() {
         </motion.div>
 
       </div>
-    </>
   );
 }
 

@@ -29,23 +29,23 @@ import { useAuth } from "../../context/AuthContext";
 import mealconnectLogo from "../../assets/mealconnect_logo_primary.svg";
 
 /* ── Desktop nav link ── */
-function NavLink({ to, children, icon, active }) {
+function NavLink({ to, children, active }) {
   return (
     <Link
       to={to}
+      aria-current={active ? "page" : undefined}
       className={`
-        relative flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium
-        transition-all duration-200 no-underline group
+        relative flex items-center h-[68px] px-3.5 text-[14px] font-medium whitespace-nowrap
+        transition-colors duration-150 no-underline
         ${active
-          ? "text-blue-600 bg-blue-50"
-          : "text-slate-600 hover:text-blue-600 hover:bg-blue-50"
+          ? "text-blue-600"
+          : "text-slate-600 hover:text-blue-600"
         }
       `}
     >
-      {icon && <span className="text-[16px] leading-none">{icon}</span>}
       {children}
       {active && (
-        <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-blue-500" />
+        <span aria-hidden="true" className="absolute bottom-0 left-3 right-3 h-[2px] rounded-t-full bg-blue-600" />
       )}
     </Link>
   );
@@ -57,16 +57,17 @@ function DrawerLink({ to, children, icon, active, onClick }) {
     <Link
       to={to}
       onClick={onClick}
+      aria-current={active ? "page" : undefined}
       className={`
-        flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium
-        transition-all duration-150 no-underline w-full
+        flex items-center gap-3 min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-medium
+        transition-[background-color,color,border-color] duration-150 no-underline w-full
         ${active
           ? "text-blue-600 bg-blue-50 border border-blue-100"
-          : "text-slate-600 hover:text-blue-600 hover:bg-slate-50"
+          : "text-slate-600 hover:text-blue-600 hover:bg-slate-50 border border-transparent"
         }
       `}
     >
-      <span className={`${active ? "text-blue-500" : "text-slate-400"}`}>{icon}</span>
+      <span aria-hidden="true" className={`flex items-center justify-center w-5 h-5 ${active ? "text-blue-500" : "text-slate-400"}`}>{icon}</span>
       {children}
     </Link>
   );
@@ -88,24 +89,26 @@ function AdminNavbar({ user, handleLogout }) {
 
   return (
     <nav
-      className="flex items-center justify-between px-6 py-3 shadow-lg"
+      aria-label="Admin navigation"
+      className="sticky top-0 z-50 px-4 sm:px-6 h-16 flex items-center shadow-lg"
       style={{ background: "linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)" }}
     >
+      <div className="w-full max-w-[1440px] mx-auto flex items-center justify-between gap-4">
       {/* Brand */}
       <div className="flex items-center gap-2">
-        <AdminPanelSettingsIcon sx={{ color: "#f59e0b", fontSize: 26 }} />
-        <span className="text-amber-400 font-bold text-lg tracking-tight">MealConnect</span>
+        <AdminPanelSettingsIcon aria-hidden="true" sx={{ color: "#f59e0b", fontSize: 24 }} />
+        <span className="text-amber-400 font-semibold text-lg tracking-tight">MealConnect</span>
         <Chip
-          label="ADMIN"
+          label="Admin"
           size="small"
           sx={{
             ml: 0.5,
-            fontSize: "0.6rem",
-            letterSpacing: "0.08em",
+            fontSize: "0.6875rem",
             background: "rgba(245,158,11,0.15)",
             color: "#f59e0b",
             border: "1px solid rgba(245,158,11,0.3)",
-            fontWeight: 700,
+            fontWeight: 600,
+            height: 22,
           }}
         />
       </div>
@@ -116,9 +119,9 @@ function AdminNavbar({ user, handleLogout }) {
           <Link
             key={link.label}
             to={link.to}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-amber-400 hover:bg-amber-400/10 transition-all duration-150 no-underline"
+            className="flex items-center gap-2 h-9 px-3 rounded-lg text-sm font-medium text-slate-300 hover:text-amber-400 hover:bg-amber-400/10 transition-[background-color,color] duration-150 no-underline whitespace-nowrap"
           >
-            <span className="text-slate-400">{link.icon}</span>
+            <span aria-hidden="true" className="text-slate-400 flex items-center">{link.icon}</span>
             {link.label}
           </Link>
         ))}
@@ -126,7 +129,7 @@ function AdminNavbar({ user, handleLogout }) {
 
       {/* Right side */}
       <div className="hidden md:flex items-center gap-3">
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
+        <div className="flex items-center gap-2 h-9 px-3 rounded-lg bg-white/5 border border-white/10">
           <Avatar sx={{ width: 24, height: 24, bgcolor: "#f59e0b", fontSize: "0.7rem" }}>
             {user?.name?.[0]?.toUpperCase() || "A"}
           </Avatar>
@@ -138,11 +141,13 @@ function AdminNavbar({ user, handleLogout }) {
           startIcon={<LogoutIcon fontSize="small" />}
           onClick={handleLogout}
           sx={{
-            borderRadius: "100px",
+            height: 36,
+            borderRadius: "10px",
             borderColor: "#f59e0b",
             color: "#f59e0b",
             fontWeight: 600,
             textTransform: "none",
+            px: 2,
             "&:hover": { borderColor: "#d97706", background: "rgba(245,158,11,0.1)" },
           }}
         >
@@ -153,11 +158,12 @@ function AdminNavbar({ user, handleLogout }) {
       {/* Mobile burger */}
       <IconButton
         onClick={() => setDrawerOpen(true)}
-        sx={{ display: { md: "none" }, color: "#f59e0b" }}
+        sx={{ display: { md: "none" }, color: "#f59e0b", width: 44, height: 44 }}
         aria-label="Open menu"
       >
         <MenuIcon />
       </IconButton>
+      </div>
 
       {/* Mobile drawer */}
       <Drawer
@@ -186,7 +192,7 @@ function AdminNavbar({ user, handleLogout }) {
                 key={link.label}
                 to={link.to}
                 onClick={() => setDrawerOpen(false)}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-300 hover:text-amber-400 hover:bg-amber-400/10 transition-all no-underline"
+                className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-300 hover:text-amber-400 hover:bg-amber-400/10 transition-[background-color,color] duration-150 no-underline"
               >
                 <span className="text-slate-400">{link.icon}</span>
                 {link.label}
@@ -196,7 +202,7 @@ function AdminNavbar({ user, handleLogout }) {
           <div className="mt-auto">
             <button
               onClick={() => { handleLogout(); setDrawerOpen(false); }}
-              className="w-full flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400/10 text-amber-400 text-sm font-medium hover:bg-amber-400/20 transition-all border border-amber-400/20"
+              className="w-full flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400/10 text-amber-400 text-sm font-medium hover:bg-amber-400/20 transition-[background-color,border-color] duration-150 border border-amber-400/20"
             >
               <LogoutIcon fontSize="small" />
               Logout
@@ -282,57 +288,60 @@ function Navbar() {
   });
 
   return (
-    <nav className={`
-      sticky top-0 z-50 flex items-center justify-between
-      px-6 py-2 bg-white/90 backdrop-blur-md
-      transition-all duration-300
-      ${scrolled ? "shadow-md shadow-blue-100/60 border-b border-slate-100" : "shadow-sm"}
+    <nav
+      aria-label="Primary navigation"
+      className={`
+      sticky top-0 z-50 h-[68px] px-5 sm:px-8 flex items-center
+      bg-white/95 backdrop-blur-md
+      transition-[box-shadow,border-color] duration-200
+      ${scrolled ? "shadow-sm border-b border-slate-200" : "border-b border-slate-100"}
     `}>
+      <div className="w-full max-w-[1280px] mx-auto flex items-center justify-between gap-6">
 
       {/* Logo */}
-      <Link to="/" className="flex-shrink-0 no-underline">
+      <Link to="/" className="flex-shrink-0 no-underline rounded-lg flex items-center">
         <img
           src={mealconnectLogo}
           alt="MealConnect"
-          className="h-14 w-auto object-contain -my-2"
+          className="h-12 w-auto object-contain"
         />
       </Link>
 
-      {/* Desktop nav links */}
-      <div className="hidden md:flex items-center gap-0.5">
+      {/* Desktop nav links — clean quiet text navigation */}
+      <div className="hidden md:flex items-center gap-1">
         {dedupedLinks.map((link) => (
-          <NavLink key={link.to} to={link.to} icon={link.icon} active={isActive(link.to)}>
+          <NavLink key={link.to} to={link.to} active={isActive(link.to)}>
             {link.label}
           </NavLink>
         ))}
       </div>
 
       {/* Desktop auth area */}
-      <div className="hidden md:flex items-center gap-2">
+      <div className="hidden md:flex items-center gap-3">
         {isAuthenticated ? (
           <>
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-50 border border-slate-200">
+            <div className="flex items-center gap-2.5 h-9 px-3 rounded-lg bg-slate-50 border border-slate-200">
               <Avatar
                 sx={{
-                  width: 26, height: 26,
+                  width: 24, height: 24,
                   bgcolor: "#3b5bdb",
-                  fontSize: "0.72rem",
-                  fontWeight: 700,
+                  fontSize: "0.7rem",
+                  fontWeight: 600,
                 }}
               >
                 {user?.name?.[0]?.toUpperCase() || "U"}
               </Avatar>
-              <span className="text-sm font-medium text-slate-700">{user?.name}</span>
+              <span className="text-sm font-medium text-slate-700 max-w-[140px] truncate">{user?.name}</span>
               {isNGO && (
                 <Chip
                   label="NGO"
                   size="small"
                   sx={{
-                    fontSize: "0.6rem",
+                    fontSize: "0.6875rem",
                     background: "#dcfce7",
                     color: "#166534",
                     border: "1px solid #bbf7d0",
-                    fontWeight: 700,
+                    fontWeight: 600,
                     height: 20,
                   }}
                 />
@@ -344,7 +353,7 @@ function Navbar() {
               size="small"
               startIcon={<LogoutIcon fontSize="small" />}
               onClick={handleLogout}
-              sx={{ borderRadius: "100px", fontWeight: 600, textTransform: "none" }}
+              sx={{ height: 38, borderRadius: "10px", fontWeight: 600, textTransform: "none", px: 2 }}
             >
               Logout
             </Button>
@@ -353,14 +362,13 @@ function Navbar() {
           <>
             <Link
               to="/login"
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-all no-underline"
+              className="flex items-center h-9 px-3 rounded-lg text-[14px] font-medium text-slate-600 hover:text-blue-600 transition-colors duration-150 no-underline whitespace-nowrap"
             >
-              <LoginIcon sx={{ fontSize: 16 }} />
               Login
             </Link>
             <Link
               to="/ngo-login"
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-all no-underline"
+              className="flex items-center h-9 px-3 rounded-lg text-[14px] font-medium text-slate-600 hover:text-blue-600 transition-colors duration-150 no-underline whitespace-nowrap"
             >
               NGO Login
             </Link>
@@ -370,18 +378,22 @@ function Navbar() {
               size="small"
               variant="contained"
               sx={{
-                borderRadius: "100px",
+                height: 38,
+                borderRadius: "10px",
                 px: 2.5,
-                fontWeight: 700,
+                fontSize: "0.875rem",
+                fontWeight: 600,
                 textTransform: "none",
                 background: "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)",
-                boxShadow: "0 3px 14px rgba(37,99,235,0.30)",
+                boxShadow: "0 1px 2px rgba(37,99,235,0.22)",
                 "&:hover": {
                   background: "linear-gradient(135deg, #2563eb 0%, #1e40af 100%)",
-                  transform: "translateY(-1px)",
-                  boxShadow: "0 6px 20px rgba(37,99,235,0.40)",
+                  boxShadow: "0 4px 12px rgba(37,99,235,0.3)",
                 },
-                transition: "all 0.2s",
+                "&:active": {
+                  transform: "scale(0.98)",
+                },
+                transition: "background-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease",
               }}
             >
               Register
@@ -393,11 +405,12 @@ function Navbar() {
       {/* Mobile burger */}
       <IconButton
         onClick={() => setDrawerOpen(true)}
-        sx={{ display: { md: "none" }, color: "#3b5bdb" }}
+        sx={{ display: { md: "none" }, color: "#3b5bdb", width: 44, height: 44 }}
         aria-label="Open menu"
       >
         <MenuIcon />
       </IconButton>
+      </div>
 
       {/* Mobile Drawer */}
       <Drawer
@@ -449,7 +462,7 @@ function Navbar() {
             {isAuthenticated ? (
               <button
                 onClick={() => { handleLogout(); setDrawerOpen(false); }}
-                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-red-50 text-red-500 text-sm font-semibold hover:bg-red-100 transition-all border border-red-100"
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-red-50 text-red-500 text-sm font-semibold hover:bg-red-100 transition-colors duration-150 border border-red-100"
               >
                 <LogoutIcon fontSize="small" />
                 Logout
@@ -459,7 +472,7 @@ function Navbar() {
                 <Link
                   to="/login"
                   onClick={() => setDrawerOpen(false)}
-                  className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-50 text-slate-700 text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition-all no-underline border border-slate-200"
+                  className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-50 text-slate-700 text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition-[background-color,color] duration-150 no-underline border border-slate-200"
                 >
                   <LoginIcon fontSize="small" />
                   Login
@@ -467,14 +480,14 @@ function Navbar() {
                 <Link
                   to="/ngo-login"
                   onClick={() => setDrawerOpen(false)}
-                  className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-50 text-slate-700 text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition-all no-underline border border-slate-200"
+                  className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-50 text-slate-700 text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition-[background-color,color] duration-150 no-underline border border-slate-200"
                 >
                   NGO Login
                 </Link>
                 <Link
                   to="/signup"
                   onClick={() => setDrawerOpen(false)}
-                  className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold text-white no-underline transition-all"
+                  className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-white no-underline transition-[box-shadow,transform] duration-150 active:scale-[0.98]"
                   style={{
                     background: "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)",
                     boxShadow: "0 4px 14px rgba(37,99,235,0.30)",

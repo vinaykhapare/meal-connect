@@ -3,6 +3,8 @@ import CircularProgress from '@mui/joy/CircularProgress';
 import Chip from '@mui/joy/Chip';
 import axios from 'axios';
 import { motion, useInView } from 'framer-motion';
+import RestaurantIcon from '@mui/icons-material/Restaurant';
+import GroupsIcon from '@mui/icons-material/Groups';
 import { API_ORIGIN } from '../../services/apiBase';
 import { images } from "../../assets/images";
 
@@ -62,7 +64,8 @@ function StatCard({ image, count, title, description, accent, index }) {
     >
       {/* Top accent bar */}
       <div
-        className="w-full h-1 transition-all duration-300 group-hover:h-1.5"
+        aria-hidden="true"
+        className="w-full h-1"
         style={{ background: "linear-gradient(90deg, #3b82f6, #1d4ed8)" }}
       />
 
@@ -85,9 +88,8 @@ function StatCard({ image, count, title, description, accent, index }) {
       <div className="flex flex-col items-center gap-2 px-6 py-6 w-full">
         {/* Count */}
         <p
-          className="text-5xl font-black leading-none text-transparent bg-clip-text"
+          className="text-4xl md:text-5xl font-bold leading-none text-transparent bg-clip-text font-serif tabular-nums"
           style={{
-            fontFamily: "'Playfair Display', Georgia, serif",
             backgroundImage: "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)",
           }}
         >
@@ -95,17 +97,13 @@ function StatCard({ image, count, title, description, accent, index }) {
         </p>
 
         {/* Title */}
-        <p
-          className="text-base font-semibold text-slate-700 text-center"
-          style={{ fontFamily: "'Sora', sans-serif" }}
-        >
+        <p className="text-base font-semibold text-slate-700 text-center">
           {title}
         </p>
 
         {/* Description */}
         {description && (
-          <p className="text-xs text-slate-400 text-center leading-relaxed"
-            style={{ fontFamily: "'Sora', sans-serif" }}>
+          <p className="text-xs text-slate-500 text-center leading-relaxed">
             {description}
           </p>
         )}
@@ -170,10 +168,9 @@ function AboutStats() {
   /* ── Loading state ── */
   if (loading) {
     return (
-      <div className="w-full flex flex-col items-center justify-center gap-4 py-28 bg-slate-50">
+      <div className="w-full flex flex-col items-center justify-center gap-4 py-24 bg-slate-50">
         <CircularProgress color="primary" size="lg" />
-        <p className="text-sm text-slate-400 tracking-wide animate-pulse"
-          style={{ fontFamily: "'Sora', sans-serif" }}>
+        <p className="text-sm text-slate-500">
           Loading impact data…
         </p>
       </div>
@@ -181,43 +178,28 @@ function AboutStats() {
   }
 
   return (
-    <>
-      {/* Font injection */}
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Sora:wght@300;400;500;600&display=swap');
-      `}</style>
+      <section className="relative w-full bg-slate-50 py-16 md:py-24 px-5 sm:px-8 border-t border-slate-200/70">
 
-      <section className="relative w-full bg-slate-50 py-20 px-6 md:px-14 overflow-hidden">
-
-        {/* ── Background blobs ── */}
-        <div className="pointer-events-none absolute inset-0 z-0">
-          <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-100/50 blur-[100px]" />
-          <div className="absolute bottom-0 -left-20 w-80 h-80 rounded-full bg-blue-50/70 blur-[80px]" />
-        </div>
-
-        <div className="relative z-10 max-w-[1240px] mx-auto flex flex-col gap-14">
+        <div className="relative z-10 max-w-[1280px] mx-auto flex flex-col gap-12">
 
           {/* ── Section header ── */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col items-center gap-4 text-center"
           >
             <Chip
               variant="soft"
               color="primary"
               size="sm"
-              sx={{ fontSize: "0.65rem", letterSpacing: "0.15em", textTransform: "uppercase", px: 2 }}
+              sx={{ fontSize: "0.75rem", fontWeight: 600, px: 2 }}
             >
               Our Impact
             </Chip>
 
-            <h2
-              className="text-4xl md:text-5xl font-black leading-tight text-slate-800"
-              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-            >
+            <h2 className="text-3xl md:text-5xl font-bold leading-tight text-slate-800 font-serif">
               Numbers that{" "}
               <span
                 className="italic text-transparent bg-clip-text"
@@ -227,15 +209,12 @@ function AboutStats() {
               </span>
             </h2>
 
-            <p
-              className="text-slate-400 text-base max-w-md leading-relaxed"
-              style={{ fontFamily: "'Sora', sans-serif" }}
-            >
-              Every number here represents a real life changed. Here's what we've accomplished together.
+            <p className="text-slate-500 text-base max-w-md leading-relaxed">
+              Every number here represents a real life changed. Here&apos;s what we&apos;ve accomplished together.
             </p>
 
             {/* Divider */}
-            <div className="flex items-center gap-3 w-full max-w-xs mt-1">
+            <div aria-hidden="true" className="flex items-center gap-3 w-full max-w-xs mt-1">
               <div className="flex-1 h-px bg-blue-100" />
               <div className="w-1.5 h-1.5 rounded-full bg-blue-400" />
               <div className="flex-1 h-px bg-blue-100" />
@@ -252,55 +231,48 @@ function AboutStats() {
           {/* ── Live API stats banner ── */}
           {(stats.totalDistributed > 0 || stats.totalBeneficiaries > 0) && (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.3 }}
+              transition={{ duration: 0.45, delay: 0.15 }}
               className="grid grid-cols-1 sm:grid-cols-2 gap-4"
             >
               {/* Distributed */}
-              <div className="flex items-center gap-5 bg-white rounded-2xl border border-blue-100 shadow-sm px-8 py-6">
-                <div className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center flex-shrink-0">
-                  <span className="text-2xl">🍱</span>
+              <div className="flex items-center gap-5 bg-white rounded-2xl border border-blue-100 shadow-sm px-6 sm:px-8 py-6">
+                <div aria-hidden="true" className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center flex-shrink-0 text-blue-600">
+                  <RestaurantIcon sx={{ fontSize: 24 }} />
                 </div>
                 <div>
                   <p
-                    className="text-3xl font-black text-transparent bg-clip-text"
-                    style={{
-                      fontFamily: "'Playfair Display', serif",
-                      backgroundImage: "linear-gradient(135deg, #3b82f6, #1d4ed8)",
-                    }}
+                    className="text-3xl font-bold text-transparent bg-clip-text font-serif tabular-nums"
+                    style={{ backgroundImage: "linear-gradient(135deg, #3b82f6, #1d4ed8)" }}
                   >
                     {stats.totalDistributed.toLocaleString()}
                   </p>
-                  <p className="text-sm text-slate-500 font-medium mt-0.5"
-                    style={{ fontFamily: "'Sora', sans-serif" }}>
+                  <p className="text-sm text-slate-500 font-medium mt-0.5">
                     Total Meals Distributed
                   </p>
                 </div>
               </div>
 
               {/* Beneficiaries */}
-              <div className="flex items-center gap-5 bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl shadow-md px-8 py-6 relative overflow-hidden">
+              <div className="flex items-center gap-5 bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl shadow-md px-6 sm:px-8 py-6 relative overflow-hidden">
                 <div
+                  aria-hidden="true"
                   className="absolute inset-0 opacity-10"
                   style={{
                     backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)",
                     backgroundSize: "20px 20px",
                   }}
                 />
-                <div className="relative z-10 w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center flex-shrink-0">
-                  <span className="text-2xl">👨‍👩‍👧‍👦</span>
+                <div aria-hidden="true" className="relative z-10 w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center flex-shrink-0 text-white">
+                  <GroupsIcon sx={{ fontSize: 24 }} />
                 </div>
                 <div className="relative z-10">
-                  <p
-                    className="text-3xl font-black text-white"
-                    style={{ fontFamily: "'Playfair Display', serif" }}
-                  >
+                  <p className="text-3xl font-bold text-white font-serif tabular-nums">
                     {stats.totalBeneficiaries.toLocaleString()}
                   </p>
-                  <p className="text-sm text-blue-100 font-medium mt-0.5"
-                    style={{ fontFamily: "'Sora', sans-serif" }}>
+                  <p className="text-sm text-blue-100 font-medium mt-0.5">
                     Estimated Beneficiaries
                   </p>
                 </div>
@@ -310,7 +282,6 @@ function AboutStats() {
 
         </div>
       </section>
-    </>
   );
 }
 
